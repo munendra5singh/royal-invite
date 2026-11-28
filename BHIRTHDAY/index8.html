@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Birthday Soirée</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=Italiana&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fbf7f0;--paper:#fffdf9;--rose:#d99a91;--pink:#f1d8d2;--sage:#9ba994;--green:#586b5b;--ink:#48423e;--muted:#8c8179;--lilac:#e8e1ed}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;z-index:5;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E")}
+nav{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 7vw;border-bottom:1px solid #75665b20;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.brand{font-family:'Italiana',serif;font-size:19px;letter-spacing:.02em;color:var(--green);text-transform:none}
+.hero{max-width:1220px;margin:auto;min-height:760px;padding:72px 7vw 80px;display:grid;grid-template-columns:1fr .9fr;align-items:center;gap:6vw;position:relative}
+.hero-copy{text-align:center;position:relative;z-index:2}
+.eyebrow{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--rose);display:flex;align-items:center;justify-content:center;gap:12px}
+.eyebrow:before,.eyebrow:after{content:"";height:1px;width:34px;background:var(--rose)}
+h1{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(4.5rem,8.5vw,8.4rem);line-height:.78;letter-spacing:-.055em;margin:32px 0 25px;color:var(--green)}
+h1 em{font-weight:400;color:var(--rose);font-style:italic}
+.sub{font-family:'Cormorant Garamond',serif;font-size:25px;line-height:1.25;color:#796e66;margin:0 auto 28px;max-width:360px}
+.date-pill{display:inline-block;border:1px solid #d7b9ad;padding:12px 23px;border-radius:30px;color:#806c63;font-size:10px;letter-spacing:.19em;text-transform:uppercase}
+.hero-art{height:560px;position:relative;display:grid;place-items:center}
+.arch{position:absolute;width:min(85%,410px);height:500px;border-radius:220px 220px 14px 14px;background:linear-gradient(145deg,#eadbd0,#d9c8bb);box-shadow:0 20px 55px #7a65521a;overflow:hidden}
+.arch:before{content:"";position:absolute;inset:13px;border:1px solid #fff9;border-radius:210px 210px 8px 8px}
+.arch-inner{position:absolute;inset:34px 28px 25px;border-radius:190px 190px 6px 6px;background:linear-gradient(160deg,#d5ded0,#aab9a4 55%,#8fa18c);overflow:hidden}
+.sun{position:absolute;width:190px;height:190px;border-radius:50%;background:#f5e4c7;top:65px;left:50%;transform:translateX(-50%);box-shadow:0 0 55px #f8e9d2aa}
+.hill{position:absolute;bottom:-40px;width:125%;height:210px;left:-10%;border-radius:50% 50% 0 0;background:#7c947e;transform:rotate(-8deg)}
+.hill.two{bottom:-95px;left:-20%;background:#647d6b;transform:rotate(10deg)}
+.flower{position:absolute;font-size:45px;color:#fff2df;text-shadow:0 2px 6px #5c685644}
+.f1{left:15%;top:37%}.f2{right:13%;top:51%;font-size:35px}.f3{left:31%;bottom:18%;font-size:28px}
+.photo-note{position:absolute;right:0;bottom:30px;background:var(--paper);padding:13px 19px;box-shadow:0 7px 25px #594a3d1c;transform:rotate(5deg);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;color:var(--rose)}
+.sticker{position:absolute;left:0;top:80px;width:105px;height:105px;border-radius:50%;background:var(--lilac);display:grid;place-items:center;text-align:center;font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.05;color:#76677d;transform:rotate(-12deg);box-shadow:0 8px 20px #76677d18}
+.flower-doodle{position:absolute;right:4%;top:6%;font-size:70px;color:var(--rose);opacity:.75;transform:rotate(18deg)}
+.intro{background:var(--paper);padding:85px 7vw;text-align:center;border-top:1px solid #75665b17;border-bottom:1px solid #75665b17}
+.section-kicker{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--rose)}
+.intro h2,.details h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(3rem,6vw,5.8rem);line-height:.9;color:var(--green);margin:22px 0}
+.intro p{font-family:'Cormorant Garamond',serif;font-size:23px;line-height:1.4;color:#80756d;max-width:590px;margin:0 auto}
+.details{max-width:1100px;margin:auto;padding:100px 7vw;display:grid;grid-template-columns:.9fr 1.1fr;gap:10vw;align-items:center}
+.details h2{margin:18px 0 24px}
+.note{font-family:'Cormorant Garamond',serif;font-size:22px;color:#82766e;line-height:1.35}
+.detail-list{border-top:1px solid #c9b9ab}
+.item{display:grid;grid-template-columns:115px 1fr;gap:15px;padding:19px 0;border-bottom:1px solid #c9b9ab;align-items:center}
+.item span{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--rose)}
+.item strong{font-family:'Cormorant Garamond',serif;font-size:23px;font-weight:500;color:var(--green)}
+.mini-art{min-height:420px;background:var(--pink);position:relative;display:grid;place-items:center;overflow:hidden}
+.mini-art:before{content:"";position:absolute;width:300px;height:300px;border:1px solid #fff9;border-radius:50%}
+.cake{position:relative;width:205px;height:112px;background:#fffaf2;border-radius:12px 12px 25px 25px;border:1px solid #d7b9ad;box-shadow:0 15px 0 #d99a91,0 25px 0 #fffaf2,0 35px 0 #d7b9ad,0 40px 35px #806b5b33}
+.cake:before{content:"";position:absolute;top:-12px;left:-3px;width:209px;height:25px;border-radius:50%;background:#f7e8dc;border:1px solid #d7b9ad}
+.icing{position:absolute;top:3px;left:15px;width:175px;height:22px;border-radius:50%;background:#e9b8ae}
+.candle{position:absolute;z-index:2;top:-76px;left:96px;width:12px;height:65px;background:repeating-linear-gradient(135deg,#9ba994 0 7px,#fffaf2 7px 14px);border-radius:4px}
+.flame{position:absolute;top:-101px;left:93px;width:18px;height:25px;background:#e9ad72;border-radius:80% 10% 80% 20%;transform:rotate(45deg);box-shadow:0 0 22px #e9ad7288}
+.bloom{position:absolute;color:#fff9ee;font-size:45px}.b1{top:12%;left:14%;transform:rotate(-15deg)}.b2{right:13%;bottom:13%;font-size:60px}.b3{right:18%;top:18%;font-size:25px}
+.rsvp{background:var(--green);color:#fffaf2;padding:80px 7vw;text-align:center;position:relative;overflow:hidden}
+.rsvp:before,.rsvp:after{content:"✿";position:absolute;color:#ffffff16;font-size:200px;top:-55px}.rsvp:before{left:3%}.rsvp:after{right:3%}
+.rsvp .section-kicker{color:#e8c5b8}
+.rsvp h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(3.8rem,8vw,7rem);line-height:.85;margin:20px 0 18px}
+.rsvp p{font-family:'Cormorant Garamond',serif;font-size:22px;color:#e3e8df;margin:0 0 30px}
+.button{display:inline-block;padding:15px 27px;border:1px solid #f6e9dd;border-radius:30px;color:#fffaf2;text-decoration:none;font-size:10px;letter-spacing:.2em;text-transform:uppercase;transition:.25s}
+.button:hover{background:#fffaf2;color:var(--green)}
+footer{display:flex;justify-content:space-between;padding:22px 7vw;color:#9a8d83;font-size:9px;letter-spacing:.15em;text-transform:uppercase}
+@media(max-width:760px){nav{padding:0 6vw}.hero{grid-template-columns:1fr;padding:65px 7vw 50px;gap:20px;min-height:auto}.hero-art{height:440px;grid-row:1}.arch{height:390px;width:78%}.sticker{left:1%;top:45px;width:83px;height:83px;font-size:16px}.flower-doodle{right:0}.photo-note{right:0;bottom:12px}.hero-copy{padding:0 0 25px}h1{font-size:5.5rem;margin:25px 0}.intro{padding:65px 8vw}.details{grid-template-columns:1fr;padding:70px 8vw;gap:45px}.mini-art{min-height:340px}.item{grid-template-columns:95px 1fr}.item strong{font-size:21px}.rsvp{padding:70px 7vw}footer{font-size:8px;padding:20px 6vw}}
+</style>
+</head>
+<body>
+<nav><span class="brand">the little celebration</span><span>an invitation · 2026</span></nav>
+<header class="hero">
+ <div class="hero-copy">
+  <div class="eyebrow">A day to remember</div>
+  <h1>Let’s<br>celebrate<br><em>you.</em></h1>
+  <p class="sub">A little cake, a lot of love,<br>and all our favourite people.</p>
+  <div class="date-pill">You're invited · save the date</div>
+ </div>
+ <div class="hero-art">
+  <div class="flower-doodle">✿</div><div class="sticker">a day<br>full of<br>♡</div>
+  <div class="arch"><div class="arch-inner"><div class="sun"></div><div class="hill"></div><div class="hill two"></div><span class="flower f1">✿</span><span class="flower f2">✾</span><span class="flower f3">✽</span></div></div>
+  <div class="photo-note">birthday magic ✧</div>
+ </div>
+</header>
+<section class="intro">
+ <div class="section-kicker">A little gathering, a lot of joy</div>
+ <h2>Good things are<br>meant to be shared.</h2>
+ <p>Join us for an afternoon/evening of sweet moments, pretty details, delicious treats and memories we’ll keep forever.</p>
+</section>
+<section class="details">
+ <div><div class="section-kicker">The details</div><h2>Mark your<br>calendar.</h2><p class="note">Your presence is the prettiest present. We can’t wait to celebrate together.</p></div>
+ <div>
+  <div class="mini-art"><span class="bloom b1">✿</span><span class="bloom b2">✾</span><span class="bloom b3">✽</span><div class="cake"><div class="icing"></div><i class="candle"></i><i class="flame"></i></div></div>
+  <div class="detail-list">
+   <div class="item"><span>Celebrating</span><strong>[Birthday Name]</strong></div>
+   <div class="item"><span>Date</span><strong>[Day, Date]</strong></div>
+   <div class="item"><span>Time</span><strong>[Time]</strong></div>
+   <div class="item"><span>Venue</span><strong>[Venue / Address]</strong></div>
+   <div class="item"><span>Dress code</span><strong>[Pastel / Your choice]</strong></div>
+  </div>
+ </div>
+</section>
+<section class="rsvp">
+ <div class="section-kicker">Kindly reply</div>
+ <h2>Save you<br>a slice?</h2>
+ <p>Let us know if you can make it.</p>
+ <a class="button" id="rsvp" href="#" target="_blank" rel="noopener">Yes, I’ll be there ♡</a>
+</section>
+<footer><span>with love & a little sparkle</span><span>made for happy moments ✿</span></footer>
+<script>
+const params=new URLSearchParams(location.search);
+const keys=['name','date','time','venue','dress'];
+const values=keys.map((k,i)=>params.get(k)||['[Birthday Name]','[Day, Date]','[Time]','[Venue / Address]','[Pastel / Your choice]'][i]);
+document.querySelectorAll('.item strong').forEach((el,i)=>el.textContent=values[i]);
+const message=encodeURIComponent(`Hi! I'll be there to celebrate ${values[0]}'s birthday on ${values[1]} at ${values[3]}. Save me a slice!`);
+document.getElementById('rsvp').href='https://wa.me/?text='+message;
+</script>
+</body></html>

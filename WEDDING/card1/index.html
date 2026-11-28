@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f5ee">
+  <meta name="description" content="A luxury botanical Indian wedding invitation celebrating love, family, and timeless traditions.">
+  <title>With Love — Wedding Invitation</title>
+
+  <!-- Google Fonts: Playfair Display, DM Sans, Parisienne -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Parisienne&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- GSAP & ScrollTrigger + Lucide Icons -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+
+  <!-- Wedding Configuration & Application Logic -->
+  <script src="js/config.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body class="is-locked">
+  <!-- Subtle Cotton Paper Texture Overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       1. CINEMATIC WELCOME ENVELOPE SCREEN
+       ===================================================================== -->
+  <div class="welcome-overlay" id="welcomeOverlay" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="petals-layer" id="welcomePetals" aria-hidden="true"></div>
+    <div class="sparkles-layer" id="welcomeSparkles" aria-hidden="true"></div>
+
+    <!-- Botanical Corner Illustrations -->
+    <svg class="welcome-corner welcome-corner--tl" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+      <path d="M12 204C38 148 76 92 142 46C166 29 190 18 212 12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M44 148C26 126 24 100 34 80C56 92 64 118 44 148Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1"/>
+      <path d="M76 108C58 84 62 58 78 42C96 60 98 88 76 108Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1"/>
+      <path d="M114 72C106 46 118 26 138 18C148 40 138 62 114 72Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1"/>
+      <path d="M62 132C88 134 112 148 124 170C96 174 72 158 62 132Z" fill="#c58f83" fill-opacity="0.18" stroke="#c58f83" stroke-width="1"/>
+      <path d="M100 92C128 92 152 106 164 126C136 132 112 116 100 92Z" fill="#c58f83" fill-opacity="0.18" stroke="#c58f83" stroke-width="1"/>
+      <circle cx="154" cy="48" r="4" fill="#c9a96e" fill-opacity="0.6"/>
+      <circle cx="88" cy="158" r="3" fill="#c9a96e" fill-opacity="0.6"/>
+    </svg>
+    <svg class="welcome-corner welcome-corner--br" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+      <path d="M12 204C38 148 76 92 142 46C166 29 190 18 212 12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M44 148C26 126 24 100 34 80C56 92 64 118 44 148Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1"/>
+      <path d="M76 108C58 84 62 58 78 42C96 60 98 88 76 108Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1"/>
+      <path d="M114 72C106 46 118 26 138 18C148 40 138 62 114 72Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1"/>
+      <path d="M62 132C88 134 112 148 124 170C96 174 72 158 62 132Z" fill="#c58f83" fill-opacity="0.18" stroke="#c58f83" stroke-width="1"/>
+      <circle cx="154" cy="48" r="4" fill="#c9a96e" fill-opacity="0.6"/>
+    </svg>
+
+    <div class="welcome-stage">
+      <div class="welcome-pretitle" id="welcomeTitle">You Are Cordially Invited</div>
+
+      <div class="envelope-wrap" id="envelopeTrigger" role="button" tabindex="0" aria-label="Wedding Invitation Envelope. Click to open your invitation.">
+        <div class="envelope" id="envelopeBox">
+          <div class="envelope-back"></div>
+
+          <div class="envelope-letter" id="envelopeLetter">
+            <span class="envelope-letter__eyebrow">Together With Our Families</span>
+            <div class="envelope-letter__script">The Wedding Of</div>
+            <div class="envelope-letter__names">
+              <span data-config="brideName">[Bride's Name]</span>
+              <span style="color: var(--rose); font-style: italic;"> &amp; </span>
+              <span data-config="groomName">[Groom's Name]</span>
+            </div>
+            <div class="envelope-letter__date" data-config="displayDate">[Saturday] · [Date] · [Year]</div>
+          </div>
+
+          <div class="envelope-pocket"></div>
+
+          <div class="envelope-flap" id="envelopeFlap">
+            <div class="envelope-flap-shape"></div>
+          </div>
+
+          <div class="wax-seal" id="waxSeal" aria-hidden="true">
+            <span class="wax-seal__monogram" data-config="monogram">B &amp; G</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="welcome-note">Tap the golden wax seal or button below to unveil our celebration</p>
+
+      <div class="welcome-actions">
+        <button type="button" class="btn btn--gold" id="openInvitationBtn">
+          <i data-lucide="mail-open" aria-hidden="true"></i>
+          <span>Open Your Invitation</span>
+        </button>
+
+        <label class="welcome-music-hint">
+          <input type="checkbox" id="welcomeMusicToggle">
+          <span>Enable soft romantic background melody upon entry</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       NAVIGATION BAR & MOBILE DRAWER
+       ===================================================================== -->
+  <nav class="site-nav" id="siteNav" aria-label="Primary Navigation">
+    <div class="site-nav__inner">
+      <a href="#hero" class="site-nav__brand">
+        <span class="site-nav__crest" data-config="monogram">B&amp;G</span>
+        <span class="site-nav__names">
+          <span data-config="brideName">[Bride's Name]</span> &amp; <span data-config="groomName">[Groom's Name]</span>
+        </span>
+      </a>
+
+      <ul class="site-nav__links">
+        <li><a class="site-nav__link" href="#celebration">Couple</a></li>
+        <li><a class="site-nav__link" href="#story">Our Story</a></li>
+        <li><a class="site-nav__link" href="#countdown">Countdown</a></li>
+        <li><a class="site-nav__link" href="#events">Events</a></li>
+        <li><a class="site-nav__link" href="#gallery">Gallery</a></li>
+        <li><a class="site-nav__link" href="#dress-code">Attire</a></li>
+        <li><a class="site-nav__link" href="#venue">Venue</a></li>
+        <li><a class="site-nav__link" href="#rsvp-section">RSVP</a></li>
+      </ul>
+
+      <button type="button" class="site-nav__toggle" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+        <i data-lucide="menu" aria-hidden="true"></i>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <button type="button" class="mobile-drawer__close" id="mobileDrawerClose" aria-label="Close navigation menu">
+      <i data-lucide="x" aria-hidden="true"></i>
+    </button>
+    <ul class="mobile-drawer__list">
+      <li><a class="mobile-drawer__link" href="#celebration">The Couple</a></li>
+      <li><a class="mobile-drawer__link" href="#story">Our Love Story</a></li>
+      <li><a class="mobile-drawer__link" href="#countdown">Countdown</a></li>
+      <li><a class="mobile-drawer__link" href="#events">Celebrations</a></li>
+      <li><a class="mobile-drawer__link" href="#gallery">Gallery</a></li>
+      <li><a class="mobile-drawer__link" href="#dress-code">Dress Code</a></li>
+      <li><a class="mobile-drawer__link" href="#venue">Venue</a></li>
+      <li><a class="mobile-drawer__link" href="#rsvp-section">RSVP</a></li>
+    </ul>
+    <a href="#rsvp-section" class="btn btn--primary mobile-drawer__cta">Confirm Attendance</a>
+  </div>
+
+  <main id="mainContent">
+    <!-- ===================================================================
+         2. FULL-SCREEN HERO SECTION
+         =================================================================== -->
+    <header class="hero" id="hero">
+      <div class="hero__media" id="heroMedia">
+        <img
+          src="assets/images/hero-couple.jpg"
+          alt="Romantic botanical portrait of the bride and groom at golden hour"
+          class="hero__img"
+          id="heroImg"
+        >
+      </div>
+      <div class="hero__scrim" aria-hidden="true"></div>
+      <div class="petals-layer" id="heroPetals" aria-hidden="true"></div>
+
+      <div class="hero__frame">
+        <!-- Corner botanical ornaments -->
+        <svg class="hero__corner hero__corner--tl" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <path d="M6 74V18C6 11.4 11.4 6 18 6H74" stroke="currentColor" stroke-width="1"/>
+          <path d="M14 48C16 32 28 18 46 14" stroke="#75816c" stroke-width="1" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="3" fill="currentColor"/>
+        </svg>
+        <svg class="hero__corner hero__corner--tr" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <path d="M6 74V18C6 11.4 11.4 6 18 6H74" stroke="currentColor" stroke-width="1"/>
+          <path d="M14 48C16 32 28 18 46 14" stroke="#75816c" stroke-width="1" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="3" fill="currentColor"/>
+        </svg>
+        <svg class="hero__corner hero__corner--bl" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <path d="M6 74V18C6 11.4 11.4 6 18 6H74" stroke="currentColor" stroke-width="1"/>
+          <path d="M14 48C16 32 28 18 46 14" stroke="#75816c" stroke-width="1" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="3" fill="currentColor"/>
+        </svg>
+        <svg class="hero__corner hero__corner--br" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <path d="M6 74V18C6 11.4 11.4 6 18 6H74" stroke="currentColor" stroke-width="1"/>
+          <path d="M14 48C16 32 28 18 46 14" stroke="#75816c" stroke-width="1" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="3" fill="currentColor"/>
+        </svg>
+
+        <div class="hero__topline hero-stagger">Together with our families · joyfully invite you</div>
+
+        <div class="hero__flower hero-stagger" aria-hidden="true">
+          <svg width="40" height="34" viewBox="0 0 40 34" fill="none">
+            <path d="M20 4C22.5 9 25 13 20 18C15 13 17.5 9 20 4Z" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="1.1"/>
+            <path d="M6 16C11 13.5 16 14 19 18.5C14 21.5 9.5 19.5 6 16Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.1"/>
+            <path d="M34 16C29 13.5 24 14 21 18.5C26 21.5 30.5 19.5 34 16Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.1"/>
+            <path d="M11 28C13 23 16 20 20 20C24 20 27 23 29 28" stroke="#75816c" stroke-width="1.1" stroke-linecap="round"/>
+            <circle cx="20" cy="18" r="2.2" fill="#c9a96e"/>
+          </svg>
+        </div>
+
+        <div class="hero__script hero-stagger">The Wedding Of</div>
+
+        <h1 class="hero__names hero-stagger">
+          <span data-config="brideName">[Bride's Name]</span>
+          <span class="hero__amp">&amp;</span>
+          <span data-config="groomName">[Groom's Name]</span>
+        </h1>
+
+        <p class="hero__subtitle hero-stagger">
+          Two hearts, one beautiful story. A day filled with love, laughter and forever begins here.
+        </p>
+
+        <div class="hero__meta hero-stagger">
+          <span data-config="displayDate">[Saturday] · [Date] · [Year]</span>
+          <span class="hero__meta-dot" aria-hidden="true">✦</span>
+          <span data-config="locationShort">[City, India]</span>
+        </div>
+
+        <div class="hero__actions hero-stagger">
+          <a class="btn btn--primary" href="#celebration">
+            <span>View the Invitation</span>
+            <i data-lucide="arrow-down" aria-hidden="true"></i>
+          </a>
+          <a class="btn btn--outline" href="#rsvp-section">
+            <span>RSVP Now</span>
+          </a>
+        </div>
+      </div>
+
+      <a href="#celebration" class="hero__scroll" aria-label="Scroll down to view couple introduction">
+        <span>Scroll</span>
+        <span class="hero__scroll-line" aria-hidden="true"></span>
+      </a>
+    </header>
+
+    <!-- ===================================================================
+         3. HEARTFELT NOTE & COUPLE INTRODUCTION
+         =================================================================== -->
+    <section class="section section--paper couple-section" id="celebration">
+      <!-- Subtle Floating Botanical Decorations -->
+      <svg class="couple-float-floral couple-float-floral--left" viewBox="0 0 140 220" fill="none" aria-hidden="true">
+        <path d="M18 206C32 146 58 92 108 38" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M44 148C22 132 18 108 28 88C50 98 58 122 44 148Z" fill="currentColor" fill-opacity="0.13" stroke="currentColor" stroke-width="0.9"/>
+        <path d="M68 104C48 86 50 62 66 48C82 64 84 88 68 104Z" fill="#c58f83" fill-opacity="0.16" stroke="#c58f83" stroke-width="0.9"/>
+        <path d="M62 128C88 126 112 138 122 158C96 164 72 152 62 128Z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="0.9"/>
+        <circle cx="110" cy="36" r="3.5" fill="#c9a96e" fill-opacity="0.7"/>
+      </svg>
+      <svg class="couple-float-floral couple-float-floral--right" viewBox="0 0 140 220" fill="none" aria-hidden="true">
+        <path d="M18 206C32 146 58 92 108 38" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M44 148C22 132 18 108 28 88C50 98 58 122 44 148Z" fill="currentColor" fill-opacity="0.13" stroke="currentColor" stroke-width="0.9"/>
+        <path d="M68 104C48 86 50 62 66 48C82 64 84 88 68 104Z" fill="#c58f83" fill-opacity="0.16" stroke="#c58f83" stroke-width="0.9"/>
+        <path d="M62 128C88 126 112 138 122 158C96 164 72 152 62 128Z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="0.9"/>
+        <circle cx="110" cy="36" r="3.5" fill="#c9a96e" fill-opacity="0.7"/>
+      </svg>
+
+      <div class="container">
+        <div class="blessing-note reveal-up">
+          <div class="eyebrow">A little note from our hearts</div>
+          <h2 class="section-title">We're getting married</h2>
+          <p class="section-copy">
+            With the blessings of our families and the people we hold dear, we're beginning our forever. It would mean the world to have you by our side as we celebrate this special day.
+          </p>
+          <div class="blessing-note__sign">With love &amp; gratitude</div>
+        </div>
+
+        <div class="couple-grid">
+          <!-- Bride -->
+          <article class="person-card reveal-left">
+            <div class="portrait-medallion">
+              <svg class="portrait-wreath" viewBox="0 0 320 420" fill="none" aria-hidden="true">
+                <ellipse cx="160" cy="210" rx="150" ry="198" stroke="#c9a96e" stroke-width="1" opacity="0.72"/>
+                <ellipse cx="160" cy="210" rx="156" ry="204" stroke="currentColor" stroke-width="0.8" stroke-dasharray="4 7" opacity="0.45"/>
+                <path d="M160 4C165 13 165 21 160 27C155 21 155 13 160 4Z" fill="#c58f83" fill-opacity="0.6"/>
+                <path d="M160 416C165 407 165 399 160 393C155 399 155 407 160 416Z" fill="#c58f83" fill-opacity="0.6"/>
+                <circle cx="160" cy="14" r="2.5" fill="#c9a96e"/>
+                <circle cx="160" cy="406" r="2.5" fill="#c9a96e"/>
+              </svg>
+              <div class="portrait-frame">
+                <img
+                  src="assets/images/bride-portrait.jpg"
+                  alt="Portrait of the bride"
+                  class="portrait-frame__img"
+                  id="brideImg"
+                >
+              </div>
+            </div>
+            <div class="person-card__content">
+              <div class="person-card__role" data-config="brideRole">The Bride</div>
+              <h3 class="person-card__name" data-config="brideName">[Bride's Name]</h3>
+              <div class="person-card__parents" data-config="brideParents">Daughter of [Bride's Mother] &amp; [Bride's Father]</div>
+              <p class="person-card__bio" data-config="brideBio">
+                [Add a short, heartfelt note about the bride — her warmth, passions, and what makes her shine.]
+              </p>
+            </div>
+          </article>
+
+          <!-- Connector -->
+          <div class="couple-connector reveal-scale" aria-hidden="true">
+            <span class="couple-connector__line"></span>
+            <div class="couple-connector__crest">&amp;</div>
+            <span class="couple-connector__line"></span>
+          </div>
+
+          <!-- Groom -->
+          <article class="person-card reveal-right">
+            <div class="portrait-medallion">
+              <svg class="portrait-wreath" viewBox="0 0 320 420" fill="none" aria-hidden="true">
+                <ellipse cx="160" cy="210" rx="150" ry="198" stroke="#c9a96e" stroke-width="1" opacity="0.72"/>
+                <ellipse cx="160" cy="210" rx="156" ry="204" stroke="currentColor" stroke-width="0.8" stroke-dasharray="4 7" opacity="0.45"/>
+                <path d="M160 4C165 13 165 21 160 27C155 21 155 13 160 4Z" fill="#c58f83" fill-opacity="0.6"/>
+                <path d="M160 416C165 407 165 399 160 393C155 399 155 407 160 416Z" fill="#c58f83" fill-opacity="0.6"/>
+                <circle cx="160" cy="14" r="2.5" fill="#c9a96e"/>
+                <circle cx="160" cy="406" r="2.5" fill="#c9a96e"/>
+              </svg>
+              <div class="portrait-frame">
+                <img
+                  src="assets/images/groom-portrait.jpg"
+                  alt="Portrait of the groom"
+                  class="portrait-frame__img"
+                  id="groomImg"
+                >
+              </div>
+            </div>
+            <div class="person-card__content">
+              <div class="person-card__role" data-config="groomRole">The Groom</div>
+              <h3 class="person-card__name" data-config="groomName">[Groom's Name]</h3>
+              <div class="person-card__parents" data-config="groomParents">Son of [Groom's Mother] &amp; [Groom's Father]</div>
+              <p class="person-card__bio" data-config="groomBio">
+                [Add a short, heartfelt note about the groom — his kindness, humor, and the joy he brings.]
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. OUR LOVE STORY TIMELINE
+         =================================================================== -->
+    <section class="section section--cream" id="story">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <div class="eyebrow">Every chapter led us here</div>
+          <h2 class="section-title">Our Love Story</h2>
+          <p class="section-copy">
+            From a quiet spark to a lifelong promise — relive the milestones that shaped our forever.
+          </p>
+        </div>
+
+        <div class="timeline" id="storyTimeline">
+          <div class="timeline__spine" aria-hidden="true">
+            <div class="timeline__spine-fill" id="timelineSpineFill"></div>
+          </div>
+          <!-- Populated cleanly from WEDDING_CONFIG.story -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. WEDDING COUNTDOWN (FLIP CLOCK)
+         =================================================================== -->
+    <section class="section countdown-section" id="countdown">
+      <div class="container--narrow">
+        <div class="section-head reveal-up">
+          <div class="eyebrow">Counting every heartbeat</div>
+          <h2 class="section-title">Until We Say "I Do"</h2>
+          <p class="section-copy">
+            Save the moments ahead as we count down to the day our two worlds become one.
+          </p>
+        </div>
+
+        <div class="flip-clock reveal-up" role="timer" aria-live="polite" aria-label="Wedding Countdown Timer">
+          <div class="flip-unit">
+            <div class="flip-card" id="flipDays">
+              <div class="flip-card__half flip-card__half--top"><span>00</span></div>
+              <div class="flip-card__half flip-card__half--bottom"><span>00</span></div>
+              <div class="flip-card__hinge" aria-hidden="true"></div>
+            </div>
+            <span class="flip-unit__label">Days</span>
+          </div>
+
+          <div class="flip-unit">
+            <div class="flip-card" id="flipHours">
+              <div class="flip-card__half flip-card__half--top"><span>00</span></div>
+              <div class="flip-card__half flip-card__half--bottom"><span>00</span></div>
+              <div class="flip-card__hinge" aria-hidden="true"></div>
+            </div>
+            <span class="flip-unit__label">Hours</span>
+          </div>
+
+          <div class="flip-unit">
+            <div class="flip-card" id="flipMinutes">
+              <div class="flip-card__half flip-card__half--top"><span>00</span></div>
+              <div class="flip-card__half flip-card__half--bottom"><span>00</span></div>
+              <div class="flip-card__hinge" aria-hidden="true"></div>
+            </div>
+            <span class="flip-unit__label">Minutes</span>
+          </div>
+
+          <div class="flip-unit">
+            <div class="flip-card" id="flipSeconds">
+              <div class="flip-card__half flip-card__half--top"><span>00</span></div>
+              <div class="flip-card__half flip-card__half--bottom"><span>00</span></div>
+              <div class="flip-card__hinge" aria-hidden="true"></div>
+            </div>
+            <span class="flip-unit__label">Seconds</span>
+          </div>
+        </div>
+
+        <p class="countdown-status" id="countdownStatus">
+          Set your wedding date in <code>js/config.js</code> to activate the live countdown.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6. WEDDING EVENTS (5 CELEBRATIONS)
+         =================================================================== -->
+    <section class="section section--paper" id="events">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <div class="eyebrow">The celebrations</div>
+          <h2 class="section-title">Join us for the festivities</h2>
+          <p class="section-copy">
+            Mark your calendar and come celebrate every little moment with us — from sunlit turmeric blessings to starlit pheras.
+          </p>
+        </div>
+
+        <div class="events-grid" id="eventsGrid">
+          <!-- Populated cleanly from WEDDING_CONFIG.events -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         7. PREMIUM PHOTO GALLERY (MASONRY + LIGHTBOX)
+         =================================================================== -->
+    <section class="section section--cream" id="gallery">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <div class="eyebrow">Captured moments</div>
+          <h2 class="section-title">The Pre-Wedding &amp; Aesthetic Gallery</h2>
+          <p class="section-copy">
+            Glimpses of florals, heritage light, and quiet romance woven into our celebration moodboard.
+          </p>
+        </div>
+
+        <div class="gallery-masonry" id="galleryGrid">
+          <!-- Populated cleanly from WEDDING_CONFIG.gallery -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         8. WEDDING DRESS CODE
+         =================================================================== -->
+    <section class="section section--sage" id="dress-code">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <div class="eyebrow">A little style note</div>
+          <h2 class="section-title">Dress in the joy</h2>
+          <p class="section-copy">
+            Our celebration palette is inspired by soft garden tones. Wear what makes you feel wonderful.
+          </p>
+        </div>
+
+        <div class="dress-swatches reveal-up" id="dressSwatches">
+          <!-- Populated from WEDDING_CONFIG.dressCode.swatches -->
+        </div>
+
+        <p class="dress-headline reveal-up" id="dressHeadline">
+          Suggested dress code: [Traditional / Pastel / Festive]
+        </p>
+
+        <div class="dress-suggestions reveal-up" id="dressSuggestions">
+          <!-- Populated from WEDDING_CONFIG.dressCode.suggestions -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         9. VENUE & LOCATION
+         =================================================================== -->
+    <section class="section section--paper" id="venue">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <div class="eyebrow">Where we gather</div>
+          <h2 class="section-title">The Celebration Venue</h2>
+          <p class="section-copy">
+            Surrounded by timeless sandstone arches, fragrant gardens, and warm evening lantern light.
+          </p>
+        </div>
+
+        <div class="venue-showcase">
+          <div class="venue-photo-card reveal-left">
+            <div class="venue-photo-card__frame">
+              <img
+                src="assets/images/venue-palace.jpg"
+                alt="Heritage palace wedding venue illuminated at twilight"
+                class="venue-photo-card__img"
+                id="venueImg"
+                loading="lazy"
+              >
+            </div>
+          </div>
+
+          <div class="venue-details-card reveal-right">
+            <div>
+              <div class="eyebrow">Destination &amp; Directions</div>
+              <h3 class="venue-details-card__name" id="venueName">[Venue Palace / Estate Name]</h3>
+              <div class="venue-address">
+                <i data-lucide="map-pin" aria-hidden="true"></i>
+                <div>
+                  <div id="venueAddress1">[Street Address / Heritage Road]</div>
+                  <div id="venueAddress2">[City, State, PIN Code]</div>
+                </div>
+              </div>
+              <div class="venue-concierge" id="venueConcierge">
+                [Valet parking available at the main courtyard gate · 30 mins from airport]
+              </div>
+            </div>
+
+            <div class="venue-map-wrap">
+              <iframe
+                id="venueMapFrame"
+                title="Wedding Venue Location Map"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="about:blank"
+              ></iframe>
+            </div>
+
+            <div>
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--primary"
+                id="venueDirectionsBtn"
+              >
+                <i data-lucide="navigation" aria-hidden="true"></i>
+                <span>Get Directions</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         10. INTERACTIVE RSVP SECTION
+         =================================================================== -->
+    <section class="section section--deep" id="rsvp-section">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <div class="eyebrow">Kindly let us know</div>
+          <h2 class="section-title">Will you be there?</h2>
+          <p class="section-copy">
+            Your presence is the most precious gift. Please RSVP and celebrate this new beginning with us.
+          </p>
+        </div>
+
+        <div class="rsvp-card reveal-up">
+          <form class="rsvp-form" id="rsvpForm" novalidate>
+            <div class="rsvp-row">
+              <div class="field-group">
+                <label class="field-label" for="guestName">Guest Full Name *</label>
+                <input
+                  type="text"
+                  id="guestName"
+                  name="guestName"
+                  class="field-input"
+                  placeholder="Enter your full name"
+                  required
+                >
+              </div>
+
+              <div class="field-group">
+                <span class="field-label" id="guestCountLabel">Number of Guests</span>
+                <div class="guest-stepper" role="group" aria-labelledby="guestCountLabel">
+                  <button type="button" class="stepper-btn" id="guestsMinus" aria-label="Decrease guest count">−</button>
+                  <span class="stepper-value" id="guestsDisplay">2</span>
+                  <button type="button" class="stepper-btn" id="guestsPlus" aria-label="Increase guest count">+</button>
+                </div>
+                <input type="hidden" id="guestCount" name="guestCount" value="2">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Attendance Confirmation *</span>
+              <div class="attendance-options">
+                <label class="radio-pill">
+                  <input type="radio" name="attendance" value="Joyfully Accepts" checked>
+                  <span class="radio-pill__box">
+                    <i data-lucide="check-circle-2" aria-hidden="true"></i>
+                    <span>Joyfully Accepts</span>
+                  </span>
+                </label>
+
+                <label class="radio-pill">
+                  <input type="radio" name="attendance" value="Regretfully Declines">
+                  <span class="radio-pill__box">
+                    <i data-lucide="heart-handshake" aria-hidden="true"></i>
+                    <span>Regretfully Declines</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field-group" id="rsvpEventsGroup">
+              <span class="field-label">Celebrations You Will Attend</span>
+              <div class="event-checks" id="rsvpEventChecks">
+                <!-- Populated dynamically from WEDDING_CONFIG.events -->
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="guestNote">Blessings or Dietary Wishes (Optional)</label>
+              <textarea
+                id="guestNote"
+                name="guestNote"
+                rows="3"
+                class="field-textarea"
+                placeholder="Share a warm note, song request, or dietary preference..."
+              ></textarea>
+            </div>
+
+            <p class="rsvp-error" id="rsvpError" role="alert" aria-live="polite"></p>
+
+            <div class="rsvp-actions">
+              <button type="submit" class="btn btn--primary">
+                <i data-lucide="sparkles" aria-hidden="true"></i>
+                <span>Confirm My RSVP</span>
+              </button>
+
+              <button type="button" class="btn btn--gold" id="whatsappRsvpBtn">
+                <i data-lucide="message-circle" aria-hidden="true"></i>
+                <span>RSVP on WhatsApp</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Confirmation State -->
+          <div class="rsvp-confirmation" id="rsvpConfirmation" aria-live="polite">
+            <div class="rsvp-confirmation__icon">
+              <i data-lucide="heart" aria-hidden="true"></i>
+            </div>
+            <h3 class="rsvp-confirmation__title" id="rsvpConfirmTitle">Thank You, Dearest Guest</h3>
+            <p class="rsvp-confirmation__msg" id="rsvpConfirmMsg">
+              Your response has been warmly recorded. We cannot wait to celebrate together.
+            </p>
+            <div class="rsvp-actions">
+              <a href="#events" class="btn btn--outline" id="rsvpConfirmEdit">Edit My Response</a>
+              <button type="button" class="btn btn--gold" id="rsvpConfirmWhatsapp">
+                <i data-lucide="message-circle" aria-hidden="true"></i>
+                <span>Send via WhatsApp</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         12. FINAL THANK YOU SECTION
+         =================================================================== -->
+    <section class="thank-you" id="thank-you">
+      <div class="petals-layer" id="thankYouPetals" aria-hidden="true"></div>
+      <div class="sparkles-layer" id="thankYouSparkles" aria-hidden="true"></div>
+
+      <div class="thank-you__inner reveal-up">
+        <svg class="thank-you__wreath" viewBox="0 0 120 72" fill="none" aria-hidden="true">
+          <path d="M12 52C26 30 44 18 60 18C76 18 94 30 108 52" stroke="#c9a96e" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M26 42C16 32 18 20 28 16C34 26 32 36 26 42Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1"/>
+          <path d="M94 42C104 32 102 20 92 16C86 26 88 36 94 42Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1"/>
+          <circle cx="60" cy="18" r="5" fill="#c58f83" fill-opacity="0.65"/>
+          <circle cx="44" cy="23" r="3" fill="#c9a96e" fill-opacity="0.7"/>
+          <circle cx="76" cy="23" r="3" fill="#c9a96e" fill-opacity="0.7"/>
+        </svg>
+
+        <div class="eyebrow">Forever grateful</div>
+        <h2 class="thank-you__title">Thank You For Being Part Of Our Story</h2>
+        <div class="thank-you__names">
+          <span data-config="brideName">[Bride's Name]</span> &amp; <span data-config="groomName">[Groom's Name]</span>
+        </div>
+        <div class="thank-you__date" data-config="displayDate">[Saturday] · [Date] · [Year]</div>
+        <div class="thank-you__hashtag" data-config="hashtag">#[BrideAndGroomHashtag]</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Preserved Footer -->
+  <footer class="site-footer">
+    Made with love · <span data-config="brideName">[Bride's Name]</span> &amp; <span data-config="groomName">[Groom's Name]</span> · <span data-config="displayYear">[Wedding Year]</span>
+  </footer>
+
+  <!-- =====================================================================
+       LIGHTBOX VIEWER MODAL
+       ===================================================================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo gallery viewer" aria-hidden="true">
+    <button type="button" class="lightbox__btn lightbox__close" id="lightboxClose" aria-label="Close gallery viewer">
+      <i data-lucide="x" aria-hidden="true"></i>
+    </button>
+    <button type="button" class="lightbox__btn lightbox__prev" id="lightboxPrev" aria-label="Previous photo">
+      <i data-lucide="chevron-left" aria-hidden="true"></i>
+    </button>
+
+    <div class="lightbox__stage">
+      <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" class="lightbox__img" id="lightboxImg">
+      <div class="lightbox__meta">
+        <span class="lightbox__caption" id="lightboxCaption"></span>
+        <span class="lightbox__counter" id="lightboxCounter"></span>
+      </div>
+    </div>
+
+    <button type="button" class="lightbox__btn lightbox__next" id="lightboxNext" aria-label="Next photo">
+      <i data-lucide="chevron-right" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <!-- =====================================================================
+       BACK TO TOP FLOATING BUTTON & BACKGROUND MUSIC CONTROL
+       ===================================================================== -->
+  <button
+    type="button"
+    class="back-to-top"
+    id="backToTop"
+    aria-label="Back to top"
+    aria-hidden="true"
+  >
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <button
+    type="button"
+    class="music-control"
+    id="musicControl"
+    aria-label="Play romantic background music"
+    aria-pressed="false"
+  >
+    <span class="music-control__disc" aria-hidden="true">
+      <i data-lucide="music" id="musicIcon"></i>
+    </span>
+    <span class="music-control__text">
+      <span class="music-control__label" id="musicStateLabel">Music · Paused</span>
+      <span class="music-control__title" data-config="trackTitle">Evening Garden Serenade</span>
+    </span>
+    <span class="music-bars" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+  </button>
+
+  <audio id="bgMusicAudio" loop preload="none"></audio>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

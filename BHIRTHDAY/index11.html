@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Munendra's Birthday Celebration</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+:root{--gold:#e8c77b;--cream:#fff5df;--ink:#090909}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#080808;color:var(--cream);font-family:Montserrat,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 20%,#4b351a55,transparent 48%),radial-gradient(ellipse at 10% 90%,#39220d44,transparent 40%),radial-gradient(ellipse at 90% 80%,#5b431c33,transparent 35%)}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:1}
+main{position:relative;z-index:2}.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:70px 22px;position:relative;overflow:hidden}
+.frame{width:min(850px,100%);padding:clamp(35px,7vw,75px) 22px;border:1px solid #d8b66b88;outline:1px solid #d8b66b33;outline-offset:10px;position:relative;background:linear-gradient(145deg,#17120cdd,#090909ee);box-shadow:0 30px 100px #000}
+.frame:before,.frame:after{content:"✦";position:absolute;color:var(--gold);font-size:22px}.frame:before{top:14px;left:18px}.frame:after{bottom:14px;right:18px}
+.eyebrow{letter-spacing:.38em;text-transform:uppercase;color:var(--gold);font-size:10px;font-weight:600}
+h1{font-family:"Cormorant Garamond",serif;font-size:clamp(68px,13vw,130px);line-height:.82;font-weight:500;margin:25px 0 12px;color:var(--cream);text-shadow:0 0 35px #d7ae5a44}
+h1 span{display:block;font-size:.38em;letter-spacing:.25em;color:var(--gold);margin-top:22px}
+.rule{width:100px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:28px auto}
+.sub{font-family:"Cormorant Garamond",serif;font-size:clamp(20px,3vw,28px);font-style:italic;color:#e8d9bd}
+.date{font-size:12px;letter-spacing:.22em;color:var(--gold);margin-top:27px}
+.btn{border:1px solid var(--gold);color:#120e08;background:linear-gradient(110deg,#b98a3e,#f4df9e,#b98a3e);padding:14px 27px;text-transform:uppercase;letter-spacing:.17em;font-size:10px;font-weight:700;cursor:pointer;transition:.3s;display:inline-block;text-decoration:none;margin-top:30px}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 35px #d9b45a55}
+section{padding:90px 22px;text-align:center;position:relative}.section-title{font:500 clamp(38px,7vw,62px) "Cormorant Garamond",serif;margin:12px 0;color:var(--cream)}.muted{color:#c7b99e;font-size:13px;line-height:1.9;max-width:560px;margin:0 auto}
+.details{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:900px;margin:45px auto 0}.detail{border:1px solid #b78e4b66;padding:28px 15px;background:#17120c99;transition:.35s}.detail:hover{transform:translateY(-7px);border-color:var(--gold)}.icon{font-size:25px;color:var(--gold)}.detail h3{font:500 26px "Cormorant Garamond",serif;margin:12px 0 6px}.detail p{font-size:11px;letter-spacing:.08em;color:#c8b99d;line-height:1.8;margin:0}
+.countdown{display:flex;justify-content:center;gap:12px;margin:38px auto 0;flex-wrap:wrap}.time{min-width:82px;padding:17px 12px;border:1px solid #c19a54aa;background:#17120caa}.time b{display:block;font:500 36px "Cormorant Garamond",serif;color:var(--gold)}.time small{font-size:9px;letter-spacing:.2em;color:#d6c6a7}
+.note{max-width:650px;margin:0 auto;padding:42px 25px;border-top:1px solid #c39b56;border-bottom:1px solid #c39b56;background:linear-gradient(90deg,transparent,#21180c99,transparent);font:italic 27px/1.45 "Cormorant Garamond",serif;color:#f0dfbd}
+footer{padding:45px 20px 65px;text-align:center;color:#a9997c;font-size:10px;letter-spacing:.22em}.gold{color:var(--gold)}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .8s,transform .8s}.reveal.show{opacity:1;transform:none}
+@media(max-width:650px){.details{grid-template-columns:1fr}.detail{padding:22px}.hero{padding:45px 22px}section{padding:70px 20px}}
+</style>
+</head>
+<body>
+<canvas id="sparkles"></canvas>
+<main>
+<section class="hero">
+ <div class="frame reveal show">
+  <div class="eyebrow">An Evening of Elegance • Celebration • Memories</div>
+  <h1>Munendra<span>is turning a year more fabulous</span></h1>
+  <div class="rule"></div>
+  <div class="sub">You are warmly invited to celebrate<br>an unforgettable birthday evening.</div>
+  <div class="date">SAVE THE DATE &nbsp; • &nbsp; [ADD DATE]</div>
+  <a class="btn" href="#celebration">Explore the Invitation</a>
+ </div>
+</section>
+<section id="celebration">
+ <div class="reveal">
+  <div class="eyebrow">The celebration</div>
+  <h2 class="section-title">A night to remember</h2>
+  <p class="muted">Good people, great music, sparkling moments and memories that last forever. Your presence will make the evening truly special.</p>
+  <div class="details">
+   <article class="detail"><div class="icon">✧</div><h3>Date</h3><p>[DAY, DATE]<br>[MONTH, YEAR]</p></article>
+   <article class="detail"><div class="icon">◷</div><h3>Time</h3><p>[START TIME]<br> onwards</p></article>
+   <article class="detail"><div class="icon">⌖</div><h3>Venue</h3><p>[VENUE NAME]<br>[CITY / ADDRESS]</p></article>
+  </div>
+ </div>
+</section>
+<section>
+ <div class="reveal">
+  <div class="eyebrow">Until we celebrate</div>
+  <h2 class="section-title">The countdown begins</h2>
+  <p class="muted">Add the celebration date in the script to activate your live countdown.</p>
+  <div class="countdown" id="countdown">
+   <div class="time"><b>--</b><small>DAYS</small></div><div class="time"><b>--</b><small>HOURS</small></div><div class="time"><b>--</b><small>MINUTES</small></div><div class="time"><b>--</b><small>SECONDS</small></div>
+  </div>
+ </div>
+</section>
+<section>
+ <div class="reveal">
+  <div class="eyebrow">A little note</div>
+  <div class="note">“The best moments in life are even better when shared with the people who matter.”</div>
+  <p class="muted" style="margin-top:22px">Dress sharp, bring your best smile, and get ready for a beautiful evening!</p>
+  <a class="btn" id="rsvp" href="https://wa.me/?text=I%20would%20love%20to%20join%20Munendra%27s%20birthday%20celebration!" target="_blank" rel="noopener">Confirm Your Presence</a>
+ </div>
+</section>
+<footer>WITH LOVE & GOOD VIBES <span class="gold">✦</span> MUNENDRA'S BIRTHDAY</footer>
+</main>
+<script>
+// EDIT THESE DETAILS:
+const partyDate = "2027-01-01T19:00:00"; // YYYY-MM-DDTHH:MM:SS
+// Replace the placeholder date, time and venue in the invitation above.
+const target = new Date(partyDate).getTime();
+const countdown = document.getElementById("countdown");
+function tick(){
+ const diff=target-Date.now();
+ if(diff<=0){countdown.innerHTML='<p class="gold">The celebration is here! 🎉</p>';return}
+ const vals=[Math.floor(diff/86400000),Math.floor(diff/3600000)%24,Math.floor(diff/60000)%60,Math.floor(diff/1000)%60];
+ const labels=["DAYS","HOURS","MINUTES","SECONDS"];
+ countdown.innerHTML=vals.map((v,i)=>`<div class="time"><b>${String(v).padStart(2,"0")}</b><small>${labels[i]}</small></div>`).join("");
+}
+tick();setInterval(tick,1000);
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("show")}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+// Subtle floating golden particles
+const canvas=document.getElementById("sparkles"),ctx=canvas.getContext("2d");let w,h,particles=[];
+function resize(){w=canvas.width=innerWidth;h=canvas.height=innerHeight;particles=Array.from({length:75},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.8+.3,a:Math.random()*.7+.15,s:Math.random()*.35+.08}))}
+function draw(){ctx.clearRect(0,0,w,h);particles.forEach(p=>{p.y-=p.s;if(p.y<0){p.y=h;p.x=Math.random()*w}ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(232,199,123,${p.a})`;ctx.fill()});requestAnimationFrame(draw)}
+addEventListener("resize",resize);resize();draw();
+</script>
+</body>
+</html>

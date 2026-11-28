@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Royal Invite Studio — Luxury Digital Wedding &amp; Birthday Invitations</title>
+  <meta name="description" content="Explore 21 interactive digital wedding and birthday invitation cards by Royal Invite Studio. Preview live HTML designs, switch between Dark and Light modes, compare packages starting at ₹299, add to cart, and order on WhatsApp.">
+  <meta name="theme-color" content="#113B2F">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("royal_invite_studio_theme_v1");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shop/styles.css">
+</head>
+<body>
+  <!-- Top Studio Announcement Bar -->
+  <div class="top-bar">
+    <div class="container top-bar__inner">
+      <span>✦ Royal Invite Studio — Bespoke Digital Wedding &amp; Birthday Invitations</span>
+      <div class="top-bar__links">
+        <span>WhatsApp: <strong id="topWhatsappDisplay">9027523282</strong></span>
+        <a href="#custom-order" class="top-bar__cta">Request Custom Invite</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrap">
+      <a href="#top" class="brand" aria-label="Royal Invite Studio Home">
+        <span class="brand__crest" aria-hidden="true">R</span>
+        <span class="brand__text">
+          <span class="brand__name" id="brandNameHeader">Royal Invite Studio</span>
+          <span class="brand__sub">Digital Invitation Atelier</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#top">Home</a></li>
+          <li><a href="#wedding-catalog">Wedding</a></li>
+          <li><a href="#birthday-catalog">Birthday</a></li>
+          <li><a href="#packages">Pricing</a></li>
+          <li><a href="#benefits">About Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Theme Toggle (Desktop & Quick Mobile Access) -->
+        <button type="button" class="theme-toggle" id="headerThemeToggle" aria-label="Switch color theme" aria-pressed="false">
+          <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </span>
+          <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </span>
+          <span class="theme-toggle__label" id="headerThemeLabel">Light</span>
+        </button>
+
+        <!-- Shopping Cart Trigger -->
+        <button type="button" class="cart-btn" id="openCartBtn" aria-label="Open Shopping Cart">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-btn__text">Cart</span>
+          <span class="cart-badge" id="headerCartCount">0</span>
+        </button>
+
+        <!-- Animated Three-Line Hamburger Menu Button -->
+        <button type="button" class="hamburger-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileNavDrawer" aria-label="Open navigation menu">
+          <span class="hamburger-lines" aria-hidden="true">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Slide-In Navigation Drawer -->
+  <div class="mobile-drawer-backdrop" id="mobileNavBackdrop" aria-hidden="true">
+    <aside class="mobile-drawer" id="mobileNavDrawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+      <div class="mobile-drawer__head">
+        <div class="brand">
+          <span class="brand__crest" aria-hidden="true">R</span>
+          <span class="brand__text">
+            <span class="brand__name">Royal Invite Studio</span>
+            <span class="brand__sub">Menu</span>
+          </span>
+        </div>
+        <button type="button" class="modal-close" id="closeMobileMenuBtn" aria-label="Close navigation menu">✕</button>
+      </div>
+
+      <nav class="mobile-drawer__body" aria-label="Mobile Navigation Links">
+        <ul class="mobile-nav__list">
+          <li><a href="#top" class="mobile-nav__link"><span>Home</span><span aria-hidden="true">→</span></a></li>
+          <li><a href="#wedding-catalog" class="mobile-nav__link"><span>Wedding Invitations (10)</span><span aria-hidden="true">→</span></a></li>
+          <li><a href="#birthday-catalog" class="mobile-nav__link"><span>Birthday Invitations (11)</span><span aria-hidden="true">→</span></a></li>
+          <li><a href="#packages" class="mobile-nav__link"><span>Pricing</span><span aria-hidden="true">→</span></a></li>
+          <li><a href="#benefits" class="mobile-nav__link"><span>About Us</span><span aria-hidden="true">→</span></a></li>
+          <li><a href="#contact" class="mobile-nav__link"><span>Contact</span><span aria-hidden="true">→</span></a></li>
+          <li>
+            <button type="button" class="mobile-nav__link mobile-nav__link--btn" id="mobileMenuCartBtn">
+              <span>Shopping Cart</span>
+              <span class="cart-badge" id="mobileDrawerCartCount">0</span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="mobile-drawer__theme-box">
+          <div>
+            <strong style="display:block; font-size:0.9rem;">Appearance</strong>
+            <span style="font-size:0.78rem; color:var(--muted);" id="mobileThemeSub">Light Mode active</span>
+          </div>
+          <button type="button" class="theme-toggle theme-toggle--drawer" id="mobileThemeToggle" aria-label="Toggle Dark or Light Mode" aria-pressed="false">
+            <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            </span>
+            <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </span>
+            <span class="theme-toggle__label" id="mobileThemeLabel">Light Mode</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="mobile-drawer__foot">
+        <a id="mobileWhatsappBtn" href="https://wa.me/919027523282" target="_blank" rel="noopener" class="btn btn--whatsapp btn--block">
+          WhatsApp Concierge (9027523282)
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <span class="hero__pill">✦ 21 Interactive HTML Invitation Designs</span>
+          <h1 class="hero__title">
+            Timeless Digital Invitations, <em>Crafted to Unfold</em> Like Heirloom Stationery
+          </h1>
+          <p class="hero__lead">
+            Browse our complete collection of 10 royal wedding suites and 11 signature birthday cards. Test every live animation, wax seal, music player, and RSVP flow before you order — then personalize and confirm directly on WhatsApp.
+          </p>
+          <div class="hero__cta">
+            <a href="#wedding-catalog" class="btn btn--primary">Explore Wedding Cards</a>
+            <a href="#birthday-catalog" class="btn btn--gold">Explore Birthday Cards</a>
+            <a href="#custom-order" class="btn btn--outline">Custom Order Form</a>
+          </div>
+          <div class="hero__stats">
+            <div>
+              <span class="stat__num">10</span>
+              <span class="stat__label">Wedding Suites</span>
+            </div>
+            <div>
+              <span class="stat__num">11</span>
+              <span class="stat__label">Birthday Designs</span>
+            </div>
+            <div>
+              <span class="stat__num">₹299</span>
+              <span class="stat__label">Starting Packages</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__showcase" aria-label="Featured design previews">
+          <div class="showcase-card">
+            <img src="shop/thumbnails/wedding-1.webp" alt="With Love Royal Wax-Seal Wedding Invitation" width="800" height="560">
+            <div class="showcase-card__meta">
+              <span class="showcase-card__name">Wax-Seal Wedding</span>
+              <span class="showcase-card__tag">Live Preview</span>
+            </div>
+          </div>
+          <div class="showcase-card">
+            <img src="shop/thumbnails/wedding-10.webp" alt="Zoya and Ayaan Royal Emerald Nikah Invitation" width="800" height="560">
+            <div class="showcase-card__meta">
+              <span class="showcase-card__name">Emerald Nikah</span>
+              <span class="showcase-card__tag">Royal Suite</span>
+            </div>
+          </div>
+          <div class="showcase-card">
+            <img src="shop/thumbnails/birthday-3.webp" alt="Alexandra Midnight Crown Birthday Invitation" width="800" height="560">
+            <div class="showcase-card__meta">
+              <span class="showcase-card__name">Midnight Crown</span>
+              <span class="showcase-card__tag">Luxury B'day</span>
+            </div>
+          </div>
+          <div class="showcase-card">
+            <img src="shop/thumbnails/birthday-7.webp" alt="Birthday Social Club VIP Festival Pass" width="800" height="560">
+            <div class="showcase-card__meta">
+              <span class="showcase-card__name">VIP Festival Pass</span>
+              <span class="showcase-card__tag">Modern Edit</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Studio Highlights Strip -->
+    <section class="trust-strip" aria-label="Studio Highlights">
+      <div class="container trust-strip__grid">
+        <div class="trust-item">
+          <div class="trust-item__icon" aria-hidden="true">✦</div>
+          <div>
+            <strong>100% Live Interactive Previews</strong>
+            <span>Test the real HTML animations, seals &amp; RSVPs</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-item__icon" aria-hidden="true">📱</div>
+          <div>
+            <strong>Mobile &amp; WhatsApp Ready</strong>
+            <span>Effortless sharing with family &amp; guests</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-item__icon" aria-hidden="true">🎨</div>
+          <div>
+            <strong>Tailored Customizations</strong>
+            <span>Names, dates, venues, languages &amp; photos</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-item__icon" aria-hidden="true">💬</div>
+          <div>
+            <strong>Direct Studio Concierge</strong>
+            <span>Personal order handling via WhatsApp</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Invitation Designs -->
+    <section class="section" id="featured">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Curated Highlights</span>
+          <h2 class="section-title">Featured Invitation Designs</h2>
+          <p class="section-subtitle">
+            Our most requested digital suites across royal weddings, traditional ceremonies, and milestone birthday soirées.
+          </p>
+        </div>
+        <div class="product-grid" id="featuredGrid"></div>
+      </div>
+    </section>
+
+    <!-- Wedding Invitation Catalog (All 10 Designs) -->
+    <section class="section section--champagne" id="wedding-catalog">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">10 Bespoke Suites</span>
+          <h2 class="section-title">Wedding Invitation Catalog</h2>
+          <p class="section-subtitle">
+            From sacred Hindu &amp; Christian celebrations to Royal Emerald Nikah and minimalist garden weddings — click Live Preview on any card to experience the full design.
+          </p>
+        </div>
+
+        <div class="catalog-controls">
+          <div class="catalog-controls__top">
+            <div class="search-box">
+              <span class="search-box__icon" aria-hidden="true">🔍</span>
+              <label for="weddingSearch" class="sr-only">Search wedding cards</label>
+              <input type="search" id="weddingSearch" placeholder="Search wedding cards by name or style...">
+            </div>
+            <div class="sort-box">
+              <label for="weddingSort">Sort by</label>
+              <select id="weddingSort">
+                <option value="featured">Featured First</option>
+                <option value="price-asc">Starting Price: Low to High</option>
+                <option value="price-desc">Starting Price: High to Low</option>
+                <option value="name-asc">Name: A to Z</option>
+              </select>
+            </div>
+          </div>
+          <div class="filter-pills" id="weddingFilterPills" role="group" aria-label="Wedding category filters"></div>
+        </div>
+
+        <div class="results-meta" id="weddingResultsMeta">Showing 10 wedding designs</div>
+        <div class="product-grid" id="weddingGrid"></div>
+      </div>
+    </section>
+
+    <!-- Birthday Invitation Catalog (All 11 Designs) -->
+    <section class="section" id="birthday-catalog">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">11 Celebration Editions</span>
+          <h2 class="section-title">Birthday Invitation Catalog</h2>
+          <p class="section-subtitle">
+            Playful garden &amp; starry parties, modern VIP festival passes, and black-tie royal birthday galas — preview every original HTML experience live.
+          </p>
+        </div>
+
+        <div class="catalog-controls">
+          <div class="catalog-controls__top">
+            <div class="search-box">
+              <span class="search-box__icon" aria-hidden="true">🔍</span>
+              <label for="birthdaySearch" class="sr-only">Search birthday cards</label>
+              <input type="search" id="birthdaySearch" placeholder="Search birthday cards by name or theme...">
+            </div>
+            <div class="sort-box">
+              <label for="birthdaySort">Sort by</label>
+              <select id="birthdaySort">
+                <option value="featured">Featured First</option>
+                <option value="price-asc">Starting Price: Low to High</option>
+                <option value="price-desc">Starting Price: High to Low</option>
+                <option value="name-asc">Name: A to Z</option>
+              </select>
+            </div>
+          </div>
+          <div class="filter-pills" id="birthdayFilterPills" role="group" aria-label="Birthday category filters"></div>
+        </div>
+
+        <div class="results-meta" id="birthdayResultsMeta">Showing 11 birthday designs</div>
+        <div class="product-grid" id="birthdayGrid"></div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section section--champagne" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Simple Ordering Process</span>
+          <h2 class="section-title">How It Works</h2>
+          <p class="section-subtitle">
+            Four clear steps from discovering your favorite template to receiving your customized invitation link.
+          </p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-card__num">1</span>
+            <h3>Preview Designs Live</h3>
+            <p>Open any of the 21 interactive HTML cards in desktop or mobile frame to inspect animations, fonts, and layout.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-card__num">2</span>
+            <h3>Choose Your Package</h3>
+            <p>Select Basic, Standard, Premium, Luxury, or Signature — add single or multiple cards to your shopping cart.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-card__num">3</span>
+            <h3>Send Order on WhatsApp</h3>
+            <p>Submit your cart or custom order form to open WhatsApp with your complete order summary pre-filled. Press Send to confirm.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-card__num">4</span>
+            <h3>Personalization &amp; Delivery</h3>
+            <p>Share your event details, photos, and preferred language with our studio team to receive your personalized digital invite.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing & Packages -->
+    <section class="section" id="packages">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Transparent Tiers</span>
+          <h2 class="section-title">Pricing &amp; Packages</h2>
+          <p class="section-subtitle">
+            Flexible starting packages designed for every celebration scale — from simple digital invites to bespoke signature suites.
+          </p>
+        </div>
+        <div class="packages-grid" id="packagesGrid"></div>
+        <p class="pricing-disclaimer" id="pricingDisclaimer"></p>
+      </div>
+    </section>
+
+    <!-- About Us & Customer Benefits -->
+    <section class="section section--emerald" id="benefits">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">About Royal Invite Studio</span>
+          <h2 class="section-title">Designed for Real Celebrations</h2>
+          <p class="section-subtitle">
+            Royal Invite Studio is an independent digital invitation studio crafting interactive HTML suites that unfold effortlessly on every guest's screen.
+          </p>
+        </div>
+        <div class="benefits-grid">
+          <article class="benefit-card">
+            <h3>Authentic Live Craftsmanship</h3>
+            <p>No static PDFs masquerading as websites — every invite features genuine interactive sections, countdowns, and smooth transitions.</p>
+          </article>
+          <article class="benefit-card">
+            <h3>Multi-Cultural &amp; Multilingual</h3>
+            <p>Dedicated suites supporting English, Hindi Devanagari, Islamic Nikah calligraphy, and Christian Holy Matrimony traditions.</p>
+          </article>
+          <article class="benefit-card">
+            <h3>Guest-Friendly Sharing</h3>
+            <p>Effortless to share in family WhatsApp groups, complete with interactive Google Maps venue links and RSVP responses.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom Order Form -->
+    <section class="section section--champagne" id="custom-order">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Tailored For Your Event</span>
+          <h2 class="section-title">Custom Invitation Order Form</h2>
+          <p class="section-subtitle">
+            Have your event date and details ready? Fill out the form below to generate a complete WhatsApp order summary directly for Royal Invite Studio.
+          </p>
+        </div>
+
+        <div class="order-section__grid">
+          <form class="form-card" id="customOrderForm" novalidate>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="custName">Your Full Name *</label>
+                <input type="text" id="custName" name="custName" required placeholder="e.g. Aarav Sharma">
+              </div>
+              <div class="form-field">
+                <label for="custWhatsapp">Your WhatsApp Number *</label>
+                <input type="tel" id="custWhatsapp" name="custWhatsapp" required placeholder="e.g. 9876543210">
+              </div>
+
+              <div class="form-field">
+                <label for="orderCategory">Category *</label>
+                <select id="orderCategory" name="orderCategory" required>
+                  <option value="wedding">Wedding Invitation</option>
+                  <option value="birthday">Birthday Invitation</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="orderCard">Selected Card Design *</label>
+                <select id="orderCard" name="orderCard" required></select>
+              </div>
+
+              <div class="form-field">
+                <label for="orderPackage">Selected Package *</label>
+                <select id="orderPackage" name="orderPackage" required></select>
+              </div>
+              <div class="form-field">
+                <label for="orderHonoree">Bride &amp; Groom / Birthday Person's Name *</label>
+                <input type="text" id="orderHonoree" name="orderHonoree" required placeholder="e.g. Ananya &amp; Rohan / Olivia">
+              </div>
+
+              <div class="form-field">
+                <label for="orderDate">Event Date *</label>
+                <input type="date" id="orderDate" name="orderDate" required>
+              </div>
+              <div class="form-field">
+                <label for="orderLanguage">Preferred Language *</label>
+                <select id="orderLanguage" name="orderLanguage" required>
+                  <option value="English">English</option>
+                  <option value="Hindi">Hindi (Devanagari)</option>
+                  <option value="English + Hindi (Bilingual)">English + Hindi (Bilingual)</option>
+                  <option value="English + Arabic/Urdu">English + Arabic / Urdu</option>
+                  <option value="Other (Specify below)">Other (Specify in notes)</option>
+                </select>
+              </div>
+
+              <div class="form-field form-field--full">
+                <label for="orderVenue">Venue / City *</label>
+                <input type="text" id="orderVenue" name="orderVenue" required placeholder="e.g. The Taj Palace, Udaipur">
+              </div>
+
+              <div class="form-field form-field--full">
+                <label for="orderNotes">Customization Requirements</label>
+                <textarea id="orderNotes" name="orderNotes" rows="3" placeholder="Share event timings, custom photos, music requests, or special wording..."></textarea>
+              </div>
+            </div>
+
+            <div class="form-error" id="customOrderError" role="alert"></div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn--whatsapp">
+                Generate Summary &amp; Open WhatsApp
+              </button>
+              <button type="button" class="btn btn--outline" id="addCustomFormToCartBtn">
+                Add Selection to Cart
+              </button>
+            </div>
+
+            <div class="whatsapp-notice" id="customOrderNotice" role="status"></div>
+          </form>
+
+          <aside class="order-summary-box" aria-label="Live Custom Order Summary">
+            <h3>Live Order Summary</h3>
+            <p class="summary-subtitle">
+              Updates automatically as you customize your selection.
+            </p>
+            <div class="summary-rows" id="customSummaryRows"></div>
+            <p class="summary-note">
+              Note: Opening WhatsApp does not place an order automatically — please press <strong>Send</strong> inside WhatsApp to submit your inquiry to our team.
+            </p>
+            <a id="directStudioWhatsappLink" href="https://wa.me/919027523282" target="_blank" rel="noopener" class="btn btn--gold btn--block">
+              Direct Chat: 9027523282
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Common Questions</span>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+          <p class="section-subtitle">
+            Everything you need to know about live previews, packages, customization, and WhatsApp ordering.
+          </p>
+        </div>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer & Contact -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-title" id="footerBrandName">Royal Invite Studio</h3>
+          <p class="footer-desc">
+            Crafting digital wedding and birthday invitations with luxury typography, thoughtful cultural details, and smooth mobile interactivity.
+          </p>
+          <button type="button" class="btn btn--ghost-light btn--sm" id="copySiteLinkBtn">
+            Copy Website Link
+          </button>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Catalog</h4>
+          <ul class="footer-links">
+            <li><a href="#featured">Featured Designs</a></li>
+            <li><a href="#wedding-catalog">Wedding Invitations (10)</a></li>
+            <li><a href="#birthday-catalog">Birthday Invitations (11)</a></li>
+            <li><a href="#packages">Pricing &amp; Packages</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Studio &amp; Ordering</h4>
+          <ul class="footer-links">
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#benefits">About Us</a></li>
+            <li><a href="#custom-order">Custom Order Form</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#" id="footerOpenCartLink">View Shopping Cart</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">WhatsApp Concierge</h4>
+          <ul class="footer-links">
+            <li>Number: <strong id="footerWhatsappDisplay">9027523282</strong></li>
+            <li id="footerHours">10:00 AM – 8:00 PM IST</li>
+            <li style="margin-top:0.5rem;">
+              <a id="footerWhatsappBtn" href="https://wa.me/919027523282" target="_blank" rel="noopener" class="btn btn--gold btn--sm">
+                Order on WhatsApp
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="currentYear"></span> Royal Invite Studio. All original card designs preserved.</span>
+        <span>All listed package prices are starting prices; final pricing depends on selected customization.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Live Interactive Preview Modal -->
+  <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle">
+    <div class="modal-dialog modal-dialog--preview">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-header__title" id="previewModalTitle">Live Invitation Preview</h2>
+          <div class="modal-header__sub" id="previewModalSub">Original interactive HTML design</div>
+        </div>
+        <div class="modal-header__actions">
+          <a href="#" target="_blank" rel="noopener" class="btn btn--ghost-light btn--sm" id="previewOpenNewTabBtn">Open Full Tab ↗</a>
+          <button type="button" class="btn btn--gold btn--sm" id="previewAddToCartBtn">Add to Cart</button>
+          <button type="button" class="btn btn--whatsapp btn--sm" id="previewOrderNowBtn">Order This Design</button>
+          <button type="button" class="modal-close" id="closePreviewModalBtn" aria-label="Back to catalog">✕</button>
+        </div>
+      </div>
+
+      <div class="preview-toolbar">
+        <div class="preview-toolbar__left">
+          <button type="button" class="btn btn--outline btn--sm" id="previewBackBtn">← Back to Catalog</button>
+          <label for="previewPackageSelect" class="preview-toolbar__label">Package:</label>
+          <select id="previewPackageSelect" class="pkg-select"></select>
+        </div>
+        <div class="viewport-toggle" role="group" aria-label="Preview viewport size">
+          <button type="button" class="is-active" data-viewport="desktop">Desktop View</button>
+          <button type="button" data-viewport="mobile">Mobile View</button>
+        </div>
+      </div>
+
+      <div class="preview-stage" id="previewStage">
+        <iframe id="previewIframe" title="Live Invitation Card Preview"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dedicated Product Detail Modal -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-header__title" id="detailModalTitle">Invitation Details</h2>
+          <div class="modal-header__sub" id="detailModalSub">Design Specifications &amp; Packages</div>
+        </div>
+        <button type="button" class="modal-close" id="closeDetailModalBtn" aria-label="Close product details">✕</button>
+      </div>
+      <div class="modal-body" id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Shopping Cart Slide-Over Drawer (Full-screen on mobile) -->
+  <div class="drawer-backdrop" id="cartBackdrop" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
+    <aside class="cart-drawer">
+      <div class="cart-drawer__header">
+        <div>
+          <h2 id="cartDrawerTitle">Your Invitation Cart</h2>
+          <span class="cart-drawer__subtitle" id="cartDrawerSubtitle">0 items selected</span>
+        </div>
+        <button type="button" class="modal-close" id="closeCartBtn" aria-label="Close shopping cart">✕</button>
+      </div>
+      <div class="cart-drawer__items" id="cartItemsContainer"></div>
+      <div class="cart-drawer__footer" id="cartDrawerFooter"></div>
+    </aside>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-header__title" id="checkoutModalTitle">WhatsApp Checkout</h2>
+          <div class="modal-header__sub">Review your selected cards and confirm your details</div>
+        </div>
+        <button type="button" class="modal-close" id="closeCheckoutModalBtn" aria-label="Close checkout">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="order-section__grid">
+          <form class="form-card" id="checkoutForm" novalidate>
+            <h3 class="checkout-form-title">
+              Customer &amp; Event Details
+            </h3>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="chkName">Full Name *</label>
+                <input type="text" id="chkName" required placeholder="Your full name">
+              </div>
+              <div class="form-field">
+                <label for="chkWhatsapp">WhatsApp Number *</label>
+                <input type="tel" id="chkWhatsapp" required placeholder="e.g. 9876543210">
+              </div>
+              <div class="form-field">
+                <label for="chkEmail">Email (Optional)</label>
+                <input type="email" id="chkEmail" placeholder="you@example.com">
+              </div>
+              <div class="form-field">
+                <label for="chkCity">City *</label>
+                <input type="text" id="chkCity" required placeholder="e.g. Jaipur">
+              </div>
+              <div class="form-field form-field--full">
+                <label for="chkEventDate">Event Date *</label>
+                <input type="date" id="chkEventDate" required>
+              </div>
+              <div class="form-field form-field--full">
+                <label for="chkNotes">Customization Requirements *</label>
+                <textarea id="chkNotes" rows="3" required placeholder="Share bride/groom or birthday person's name, venue, language, and any special instructions..."></textarea>
+              </div>
+            </div>
+            <div class="form-error" id="checkoutError" role="alert"></div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn--whatsapp">
+                Place Order on WhatsApp
+              </button>
+              <button type="button" class="btn btn--outline" id="backToCartFromCheckoutBtn">
+                ← Edit Cart
+              </button>
+            </div>
+            <div class="whatsapp-notice" id="checkoutNotice" role="status"></div>
+          </form>
+
+          <aside class="order-summary-box">
+            <h3>Order Summary</h3>
+            <div id="checkoutOrderSummary"></div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp & Back-to-Top Controls -->
+  <div class="floating-actions">
+    <button type="button" class="back-to-top" id="backToTopBtn" aria-label="Back to top">↑</button>
+    <a id="floatingWhatsappBtn" href="https://wa.me/919027523282" target="_blank" rel="noopener" class="float-wa" aria-label="Chat with Royal Invite Studio on WhatsApp">
+      <span aria-hidden="true">💬</span>
+      <span class="float-wa__text">WhatsApp Order</span>
+    </a>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script defer src="shop/config.js"></script>
+  <script defer src="shop/app.js"></script>
+</body>
+</html>

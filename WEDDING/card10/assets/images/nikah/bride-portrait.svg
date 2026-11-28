@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 760" role="img" aria-label="Royal Nikah Bride Portrait Illustration">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#07261c"/>
+      <stop offset="55%" stop-color="#0d3b2d"/>
+      <stop offset="100%" stop-color="#051c14"/>
+    </linearGradient>
+    <radialGradient id="haloGrad" cx="50%" cy="38%" r="45%">
+      <stop offset="0%" stop-color="#e8cfa0" stop-opacity="0.32"/>
+      <stop offset="60%" stop-color="#d6b36c" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#07261c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2deb2"/>
+      <stop offset="45%" stop-color="#d6b36c"/>
+      <stop offset="100%" stop-color="#a8823c"/>
+    </linearGradient>
+    <linearGradient id="veilGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#faf5ea" stop-opacity="0.96"/>
+      <stop offset="55%" stop-color="#ede2cd" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#d6b36c" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="gownGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f6efe0"/>
+      <stop offset="50%" stop-color="#e5d4b3"/>
+      <stop offset="100%" stop-color="#c9a96e"/>
+    </linearGradient>
+    <pattern id="girih" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M30 0 L37.5 22.5 L60 30 L37.5 37.5 L30 60 L22.5 37.5 L0 30 L22.5 22.5 Z" fill="none" stroke="#d6b36c" stroke-width="0.6" stroke-opacity="0.18"/>
+      <circle cx="30" cy="30" r="8" fill="none" stroke="#d6b36c" stroke-width="0.5" stroke-opacity="0.14"/>
+    </pattern>
+  </defs>
+
+  <rect width="600" height="760" fill="url(#bgGrad)"/>
+  <rect width="600" height="760" fill="url(#girih)"/>
+  <rect width="600" height="760" fill="url(#haloGrad)"/>
+
+  <!-- Outer Mosque Pointed Arch Frame -->
+  <path d="M54 726 L54 270 C54 148 165 76 300 42 C435 76 546 148 546 270 L546 726 Z" fill="none" stroke="url(#goldGrad)" stroke-width="2" stroke-opacity="0.75"/>
+  <path d="M70 710 L70 278 C70 165 174 96 300 62 C426 96 530 165 530 278 L530 710 Z" fill="none" stroke="url(#goldGrad)" stroke-width="1" stroke-opacity="0.45" stroke-dasharray="4 4"/>
+
+  <!-- Hanging Pearl & Gold Tassels from Arch Apex -->
+  <line x1="300" y1="62" x2="300" y2="132" stroke="url(#goldGrad)" stroke-width="1.4" stroke-opacity="0.8"/>
+  <circle cx="300" cy="138" r="5" fill="url(#goldGrad)"/>
+  <path d="M300 144 C293 152 293 160 300 168 C307 160 307 152 300 144 Z" fill="url(#goldGrad)" opacity="0.85"/>
+
+  <!-- Botanical Jasmine & Rose Florals in Arch Corners -->
+  <g stroke="url(#goldGrad)" fill="none" stroke-width="1.2" opacity="0.6">
+    <path d="M78 240 Q112 190 155 168 Q125 215 95 255"/>
+    <path d="M522 240 Q488 190 445 168 Q475 215 505 255"/>
+    <circle cx="115" cy="202" r="6" fill="#faf5ea" fill-opacity="0.2"/>
+    <circle cx="485" cy="202" r="6" fill="#faf5ea" fill-opacity="0.2"/>
+    <circle cx="144" cy="176" r="4" fill="#d6b36c" fill-opacity="0.4"/>
+    <circle cx="456" cy="176" r="4" fill="#d6b36c" fill-opacity="0.4"/>
+  </g>
+
+  <!-- Graceful Muslim Bride Silhouette with Flowing Embroidered Veil (Dupatta) -->
+  <!-- Back Veil Aura -->
+  <path d="M300 185 C235 190 198 250 180 350 C158 475 130 600 112 710 L488 710 C470 600 442 475 420 350 C402 250 365 190 300 185 Z" fill="url(#veilGrad)" opacity="0.22"/>
+
+  <!-- Head & Bridal Crown/Jhoomar Veil -->
+  <path d="M300 202 C258 202 232 238 232 282 C232 325 252 365 268 388 L332 388 C348 365 368 325 368 282 C368 238 342 202 300 202 Z" fill="#13382c" stroke="url(#goldGrad)" stroke-width="1.8"/>
+
+  <!-- Delicate Gold Headpiece (Maang Tikka / Jhoomar Accent) -->
+  <path d="M254 228 Q300 206 346 228" fill="none" stroke="url(#goldGrad)" stroke-width="2.2"/>
+  <circle cx="300" cy="218" r="4.5" fill="#f6efe0" stroke="url(#goldGrad)" stroke-width="1.2"/>
+  <circle cx="275" cy="222" r="2.5" fill="#d6b36c"/>
+  <circle cx="325" cy="222" r="2.5" fill="#d6b36c"/>
+
+  <!-- Bridal Lehenga / Modest Gown Silhouette -->
+  <path d="M266 385 C236 402 214 435 196 510 L145 710 L455 710 L404 510 C386 435 364 402 334 385 Z" fill="url(#gownGrad)" opacity="0.92"/>
+  <path d="M266 385 Q300 412 334 385" fill="none" stroke="url(#goldGrad)" stroke-width="2.5"/>
+
+  <!-- Ornate Pearl & Gold Necklace Motif -->
+  <path d="M268 398 Q300 434 332 398" fill="none" stroke="#a8823c" stroke-width="2"/>
+  <path d="M260 404 Q300 452 340 404" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <circle cx="300" cy="436" r="5" fill="#0d3b2d" stroke="url(#goldGrad)" stroke-width="1.5"/>
+
+  <!-- Flowing Gold-Bordered Dupatta Veil -->
+  <path d="M300 198 C238 202 208 260 198 348 C188 430 176 540 162 710" fill="none" stroke="url(#goldGrad)" stroke-width="2.6"/>
+  <path d="M300 198 C362 202 392 260 402 348 C412 430 424 540 438 710" fill="none" stroke="url(#goldGrad)" stroke-width="2.6"/>
+  <path d="M210 385 C245 455 320 495 398 462" fill="none" stroke="url(#goldGrad)" stroke-width="1.6" stroke-opacity="0.75"/>
+
+  <!-- Hem Embroidery -->
+  <path d="M168 650 Q300 632 432 650" fill="none" stroke="#9e7834" stroke-width="1.4" stroke-dasharray="6 5"/>
+  <path d="M156 680 Q300 662 444 680" fill="none" stroke="#9e7834" stroke-width="1.8"/>
+
+  <!-- Subtle Crescent Crest Below -->
+  <g transform="translate(300, 112)">
+    <path d="M-8 -10 A12 12 0 1 0 10 8 A9.5 9.5 0 1 1 -8 -10 Z" fill="url(#goldGrad)"/>
+    <polygon points="7,-9 8.6,-5.4 12.4,-5 9.5,-2.3 10.3,1.5 7,-0.4 3.7,1.5 4.5,-2.3 1.6,-5 5.4,-5.4" fill="url(#goldGrad)"/>
+  </g>
+</svg>

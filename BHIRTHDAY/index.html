@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dreamy Birthday — You're Invited</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#29213b;--plum:#554064;--lav:#b9a5d3;--pink:#f3c5d2;--cream:#fff7f0;--gold:#f3d8a0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(145deg,#2a213d,#483653 55%,#342940);color:var(--cream);font-family:Manrope,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;background:radial-gradient(circle at 15% 18%,#f3c5d222 0 1px,transparent 2px),radial-gradient(circle at 80% 30%,#fff6db88 0 1px,transparent 2px),radial-gradient(circle at 66% 80%,#fff6db66 0 1px,transparent 2px);background-size:130px 130px,190px 190px,230px 230px}
+nav{height:70px;display:flex;justify-content:space-between;align-items:center;padding:0 7vw;border-bottom:1px solid #ffffff20;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#e9dced}
+.logo{font:italic 21px 'Playfair Display',serif;letter-spacing:0;text-transform:none;color:var(--gold)}
+.hero{min-height:770px;max-width:1300px;margin:auto;padding:60px 7vw 85px;display:grid;grid-template-columns:1fr 1.1fr;gap:2vw;align-items:center;position:relative}
+.copy{text-align:center;z-index:2}.eyebrow{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--pink)}
+h1{font:400 clamp(4rem,8.5vw,8.5rem)/.85 'Playfair Display',serif;letter-spacing:-.06em;margin:30px 0 25px;text-shadow:0 8px 35px #120d1c66}
+h1 em{color:var(--pink);font-weight:400}.copy p{font:italic 22px/1.45 'Playfair Display',serif;color:#e5d6e7;max-width:360px;margin:0 auto 28px}
+.pill{border:1px solid #e7c8d677;padding:12px 22px;border-radius:30px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;display:inline-block;color:var(--gold)}
+.scene{height:580px;position:relative;display:grid;place-items:center;perspective:1000px}
+.glow{position:absolute;width:390px;height:390px;border-radius:50%;background:radial-gradient(circle,#f6c9d766,transparent 68%);filter:blur(12px)}
+.balloon{position:absolute;width:95px;height:120px;border-radius:50% 50% 46% 46%;box-shadow:inset -16px -12px 24px #25192d44,inset 12px 10px 20px #ffffff55,0 22px 35px #160f2380;animation:float 5s ease-in-out infinite}
+.balloon:after{content:"";position:absolute;bottom:-9px;left:45px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:10px solid currentColor;filter:brightness(.75)}
+.balloon:before{content:"";position:absolute;left:49px;bottom:-9px;width:1px;height:160px;background:#f5e2e288;transform:rotate(5deg);transform-origin:top}
+.b1{background:radial-gradient(circle at 30% 22%,#ffe5e8,#ec9fb8 38%,#a94f81);color:#c4779c;left:4%;top:17%;transform:rotate(-13deg)}
+.b2{background:radial-gradient(circle at 30% 22%,#fff0c9,#e8c58b 40%,#a77b61);right:4%;top:13%;width:82px;height:106px;color:#bd9b74;animation-delay:-1.7s}
+.b3{background:radial-gradient(circle at 30% 22%,#f2e9ff,#b7a0d7 40%,#675487);left:11%;bottom:12%;width:78px;height:100px;color:#8b77b0;animation-delay:-2.4s}
+.b4{background:radial-gradient(circle at 30% 22%,#f7eaff,#d9b6dc 40%,#956b9b);right:8%;bottom:12%;width:88px;height:112px;color:#a17aa5;animation-delay:-.8s}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -18px}}
+.pedestal{position:absolute;bottom:38px;width:320px;height:135px;border-radius:50% 50% 12px 12px/35% 35% 10px 10px;background:linear-gradient(100deg,#80658d,#d2a9bd 48%,#745c83);box-shadow:inset 0 9px 20px #ffffff55,0 30px 40px #150e26aa;transform:rotateX(3deg)}
+.pedestal:before{content:"";position:absolute;top:-18px;left:0;width:100%;height:42px;border-radius:50%;background:linear-gradient(90deg,#f4d7d4,#fff0e5,#cba5c4);box-shadow:0 5px 12px #1a102855}
+.cake{position:absolute;bottom:160px;width:240px;height:165px;z-index:3;filter:drop-shadow(0 24px 22px #170e2c88);transform:rotateY(-8deg)}
+.cake-base{position:absolute;bottom:0;width:240px;height:112px;border-radius:15px 15px 38px 38px;background:linear-gradient(90deg,#c987a5,#ffe5df 23%,#f7d8d0 70%,#b8759b);box-shadow:inset -18px -8px 18px #8f557d66,inset 12px 8px 18px #ffffffaa}
+.cake-base:before{content:"";position:absolute;top:-17px;left:0;width:100%;height:35px;border-radius:50%;background:linear-gradient(100deg,#fff3e9,#f4cbd0 50%,#dca5bd);box-shadow:inset 0 5px 9px #fff}
+.drip{position:absolute;top:0;left:24px;width:18px;height:48px;background:#fff0e5;border-radius:0 0 12px 12px;box-shadow:32px 0 #fff0e5,75px 8px #fff0e5,130px 0 #fff0e5,170px 9px #fff0e5}
+.cake-top{position:absolute;bottom:95px;left:35px;width:170px;height:80px;border-radius:50% 50% 12px 12px;background:linear-gradient(100deg,#e9b9c9,#fff0e5 50%,#c990ae);box-shadow:inset -10px -6px 12px #a86d9666}
+.candle{position:absolute;z-index:5;bottom:164px;left:112px;width:15px;height:58px;border-radius:4px;background:repeating-linear-gradient(135deg,#8b70a8 0 8px,#fff0e5 8px 16px);box-shadow:inset -3px 0 4px #59416c}
+.flame{position:absolute;z-index:6;bottom:216px;left:110px;width:19px;height:28px;border-radius:80% 10% 80% 20%;transform:rotate(45deg);background:radial-gradient(circle at 35% 35%,#fff9d8,#ffd17d 50%,#f28d72);box-shadow:0 0 25px 9px #ffca8a77;animation:flicker .8s infinite alternate}
+@keyframes flicker{to{transform:rotate(38deg) scale(.92);opacity:.85}}
+.cherry{position:absolute;z-index:5;bottom:242px;left:170px;width:22px;height:22px;background:radial-gradient(circle at 30% 25%,#ffe3e8,#d65e83 55%,#7d315f);border-radius:50%;box-shadow:0 5px 8px #48213b88}
+.cherry:after{content:"";position:absolute;width:20px;height:19px;border-top:2px solid #718d73;border-radius:50%;top:-12px;left:10px;transform:rotate(-40deg)}
+.spark{position:absolute;color:#ffe9b7;font-size:25px;text-shadow:0 0 20px #ffe9b7;animation:twinkle 2s ease-in-out infinite alternate}.s1{top:18%;left:30%}.s2{top:43%;right:20%;animation-delay:-1s}.s3{bottom:28%;left:27%;animation-delay:-.4s}.s4{top:9%;right:30%;font-size:17px}
+@keyframes twinkle{to{opacity:.35;transform:scale(.7) rotate(25deg)}}
+.caption{position:absolute;bottom:8px;right:2%;font:italic 18px 'Playfair Display',serif;color:#f1cbd6;transform:rotate(-7deg)}
+.info{background:#fff8f2;color:#51435c;padding:85px 7vw;display:grid;grid-template-columns:.8fr 1.2fr;gap:8vw;align-items:center}
+.info h2,.rsvp h2{font:400 clamp(3.5rem,7vw,6.5rem)/.88 'Playfair Display',serif;letter-spacing:-.05em;margin:18px 0}
+.kicker{font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:#b57d9a}
+.info .note{font:italic 21px/1.45 'Playfair Display',serif;color:#857487;max-width:330px}
+.rows{border-top:1px solid #d9c9d0}
+.row{display:grid;grid-template-columns:120px 1fr;padding:18px 0;border-bottom:1px solid #d9c9d0;gap:15px;align-items:center}
+.row span{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#b57d9a}
+.row strong{font:500 23px 'Playfair Display',serif;color:#554064}
+.rsvp{padding:85px 7vw;text-align:center;position:relative;overflow:hidden;background:linear-gradient(120deg,#80658d,#5b486f)}
+.rsvp:before{content:"✧";position:absolute;left:8%;top:-40px;font-size:230px;color:#ffffff10}.rsvp:after{content:"✧";position:absolute;right:8%;bottom:-90px;font-size:250px;color:#ffffff10}
+.rsvp h2{color:#fff5ef}.rsvp p{font:italic 21px 'Playfair Display',serif;color:#f0dce7;margin:0 0 28px}
+.button{display:inline-block;padding:16px 28px;border-radius:35px;background:var(--gold);color:#4c3b56;text-decoration:none;font-size:9px;letter-spacing:.2em;text-transform:uppercase;box-shadow:0 8px 20px #231a3344;transition:.25s}
+.button:hover{transform:translateY(-4px);box-shadow:0 13px 25px #231a3355}
+footer{display:flex;justify-content:space-between;padding:22px 7vw;background:#29213b;color:#bfaec9;font-size:9px;letter-spacing:.15em;text-transform:uppercase}
+@media(max-width:760px){nav{padding:0 6vw}.hero{grid-template-columns:1fr;padding:50px 6vw 65px;min-height:auto;gap:0}.copy{grid-row:1}.scene{height:490px;grid-row:2}.glow{width:300px;height:300px}.pedestal{width:260px}.cake{transform:scale(.83);transform-origin:bottom center;bottom:160px}.b1{left:0}.b2{right:0}.b3{left:1%}.b4{right:0}.info{grid-template-columns:1fr;padding:70px 8vw;gap:35px}.row{grid-template-columns:100px 1fr}.row strong{font-size:21px}.rsvp{padding:70px 6vw}footer{font-size:8px;padding:20px 6vw}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><span class="logo">a little birthday dream</span><span>you are invited ✧</span></nav>
+<header class="hero">
+ <div class="copy"><div class="eyebrow">A magical day awaits</div><h1>Make a<br><em>wish.</em></h1><p>One more trip around the sun,<br>one beautiful reason to gather.</p><span class="pill">A birthday celebration · 2026</span></div>
+ <div class="scene" aria-label="Dreamy 3D birthday cake with floating balloons">
+  <div class="glow"></div><div class="balloon b1"></div><div class="balloon b2"></div><div class="balloon b3"></div><div class="balloon b4"></div>
+  <span class="spark s1">✧</span><span class="spark s2">✦</span><span class="spark s3">✧</span><span class="spark s4">✦</span>
+  <div class="pedestal"></div><div class="cake"><div class="cake-base"><div class="drip"></div></div><div class="cake-top"></div><div class="candle"></div><div class="flame"></div><div class="cherry"></div></div>
+  <div class="caption">sweetest wishes ✧</div>
+ </div>
+</header>
+<section class="info">
+ <div><div class="kicker">The celebration details</div><h2>Come for<br>the magic.</h2><p class="note">A lovely little celebration filled with warm hugs, sweet treats, happy music and the people who make life special.</p></div>
+ <div class="rows">
+  <div class="row"><span>Celebrating</span><strong>[Birthday Name]</strong></div>
+  <div class="row"><span>Date</span><strong>[Day, Date]</strong></div>
+  <div class="row"><span>Time</span><strong>[Time]</strong></div>
+  <div class="row"><span>Venue</span><strong>[Venue / Address]</strong></div>
+  <div class="row"><span>Dress code</span><strong>[Pastel / Party look]</strong></div>
+ </div>
+</section>
+<section class="rsvp"><div class="kicker" style="color:#f2d5dc">Save your place</div><h2>It won't be<br>the same without you.</h2><p>Can you make it? Let us know!</p><a class="button" id="rsvp" href="#" target="_blank" rel="noopener">I'm coming ♡</a></section>
+<footer><span>made with love & a little magic</span><span>let the wishes begin ✧</span></footer>
+<script>
+const p=new URLSearchParams(location.search);
+const vals=['name','date','time','venue','dress'].map((k,i)=>p.get(k)||['[Birthday Name]','[Day, Date]','[Time]','[Venue / Address]','[Pastel / Party look]'][i]);
+document.querySelectorAll('.row strong').forEach((el,i)=>el.textContent=vals[i]);
+document.getElementById('rsvp').href='https://wa.me/?text='+encodeURIComponent(`Hi! I'm coming to ${vals[0]}'s birthday on ${vals[1]} at ${vals[3]}. Can't wait!`);
+</script>
+</body></html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You're Invited — Birthday Festival</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#171717;--paper:#f7f0df;--blue:#244dff;--red:#ff5a36;--lime:#d8f36a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'Space Grotesk',sans-serif;overflow-x:hidden}
+.topline{display:flex;justify-content:space-between;padding:18px 5vw;border-bottom:1px solid #17171733;font:11px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+.hero{min-height:88vh;padding:5vh 5vw 6vh;position:relative;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.kicker{display:flex;align-items:center;gap:12px;font:12px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.12em}
+.pulse{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 6px #ff5a3622}
+h1{font-size:clamp(4.4rem,13vw,12.8rem);line-height:.79;letter-spacing:-.105em;margin:7vh 0 3vh;max-width:1000px;font-weight:700;position:relative;z-index:2}
+h1 span{display:block;color:var(--blue)}h1 .outline{-webkit-text-stroke:2px var(--ink);color:transparent}
+.hero-bottom{display:flex;justify-content:space-between;align-items:end;position:relative;z-index:2}
+.hero-bottom p{font-size:clamp(1rem,2vw,1.35rem);line-height:1.35;max-width:330px;margin:0}
+.date-stamp{background:var(--red);color:white;width:140px;height:140px;border-radius:50%;display:grid;place-items:center;text-align:center;transform:rotate(10deg);font-weight:700;font-size:18px;line-height:1.05;box-shadow:7px 7px 0 var(--ink)}
+.spark{position:absolute;font-size:clamp(4rem,10vw,10rem);color:var(--red);right:13%;top:22%;transform:rotate(16deg);z-index:1}
+.ticket{margin:0 5vw 9vh;background:var(--blue);color:white;display:grid;grid-template-columns:1fr auto;min-height:240px;position:relative;box-shadow:10px 10px 0 var(--ink)}
+.ticket:before,.ticket:after{content:"";position:absolute;top:50%;width:28px;height:28px;border-radius:50%;background:var(--paper);transform:translateY(-50%)}.ticket:before{left:-14px}.ticket:after{right:-14px}
+.ticket-main{padding:35px 4vw;display:flex;flex-direction:column;justify-content:space-between}
+.ticket-label{font:11px 'DM Mono',monospace;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
+.ticket h2{font-size:clamp(2rem,5vw,4.5rem);letter-spacing:-.07em;line-height:.9;margin:24px 0 0}
+.ticket-side{border-left:1px dashed #ffffff88;padding:28px 30px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;min-width:180px}
+.barcode{height:75px;width:110px;background:repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 5px,#fff 5px 7px,transparent 7px 10px);opacity:.9}
+.ticket-side small{font:10px 'DM Mono',monospace;letter-spacing:.1em}
+.details{padding:0 5vw 10vh;display:grid;grid-template-columns:1fr 1fr;gap:8vw}
+.section-tag{font:11px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.15em;color:var(--blue)}
+.details h3{font-size:clamp(2.6rem,6vw,6rem);letter-spacing:-.08em;line-height:.9;margin:18px 0}
+.info{border-top:1px solid #17171755;margin-top:30px}
+.row{display:flex;justify-content:space-between;gap:20px;padding:17px 0;border-bottom:1px solid #17171755;font-size:15px}
+.row span:first-child{font:11px 'DM Mono',monospace;text-transform:uppercase;opacity:.65}
+.art{background:var(--lime);min-height:390px;display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid var(--ink)}
+.cake{width:220px;height:150px;position:relative;background:var(--red);border:4px solid var(--ink);border-radius:18px 18px 10px 10px;box-shadow:12px 12px 0 var(--ink)}
+.cake:before{content:"";position:absolute;left:-4px;right:-4px;top:35px;height:20px;background:var(--paper);border:4px solid var(--ink);border-radius:50%}
+.cake:after{content:"";position:absolute;left:24px;right:24px;top:-30px;height:35px;background:var(--paper);border:4px solid var(--ink);border-radius:50% 50% 10px 10px}
+.candle{position:absolute;z-index:2;top:-78px;left:95px;width:14px;height:52px;background:repeating-linear-gradient(135deg,var(--blue) 0 6px,var(--paper) 6px 12px);border:3px solid var(--ink)}
+.flame{position:absolute;top:-105px;left:92px;width:20px;height:28px;background:#ffb400;border:3px solid var(--ink);border-radius:80% 10% 80% 20%;transform:rotate(45deg)}
+.orbit{position:absolute;font-size:35px}.o1{top:12%;left:12%;transform:rotate(-15deg)}.o2{right:12%;bottom:13%;transform:rotate(18deg)}.o3{right:18%;top:13%;font-size:20px}
+.rsvp{background:var(--red);padding:8vh 5vw;color:white;display:flex;justify-content:space-between;align-items:center;gap:30px}
+.rsvp h2{font-size:clamp(3.2rem,8vw,8rem);line-height:.8;letter-spacing:-.1em;margin:0}
+.button{background:var(--ink);color:white;text-decoration:none;padding:18px 25px;font:12px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;display:inline-block;transition:.2s}
+.button:hover{background:white;color:var(--ink);transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--ink)}
+footer{padding:20px 5vw;display:flex;justify-content:space-between;font:10px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:700px){.topline{font-size:9px}.hero{min-height:78vh}.spark{right:5%;top:28%}.date-stamp{width:105px;height:105px;font-size:14px}.ticket{grid-template-columns:1fr;margin-bottom:7vh}.ticket-side{border-left:0;border-top:1px dashed #ffffff88;flex-direction:row;min-width:0}.details{grid-template-columns:1fr;gap:35px}.art{min-height:300px}.rsvp{align-items:flex-start;flex-direction:column}.rsvp h2{font-size:4.5rem}footer{font-size:8px}}
+</style></head>
+<body>
+<div class="topline"><span>THE BIRTHDAY SOCIAL CLUB</span><span>ONE NIGHT ONLY · EST. GOOD TIMES</span></div>
+<header class="hero">
+ <div class="kicker"><i class="pulse"></i> Official invitation / You're on the list</div>
+ <div><div class="spark">✳</div><h1>LET'S<br><span>MAKE</span><span class="outline">A SCENE.</span></h1></div>
+ <div class="hero-bottom"><p>A little older. A lot more iconic.<br>Come celebrate a birthday worth showing up for.</p><div class="date-stamp">BIRTHDAY<br>EDITION<br>✳ 2026</div></div>
+</header>
+<section class="ticket">
+ <div class="ticket-main"><div class="ticket-label">Admit one · good vibes required</div><h2>THE BIRTHDAY<br>PARTY PASS</h2></div>
+ <div class="ticket-side"><small>VIP GUEST</small><div class="barcode"></div><small>NO. 001 / 2026</small></div>
+</section>
+<section class="details">
+ <div><div class="section-tag">01 / The important bits</div><h3>Save<br>the date.</h3>
+  <div class="info">
+   <div class="row"><span>Celebrating</span><strong>[Birthday Name]</strong></div>
+   <div class="row"><span>Date</span><strong>[Day, Date]</strong></div>
+   <div class="row"><span>Time</span><strong>[Time]</strong></div>
+   <div class="row"><span>Location</span><strong>[Venue / Address]</strong></div>
+   <div class="row"><span>Dress code</span><strong>[Your Dress Code]</strong></div>
+  </div>
+ </div>
+ <div class="art"><span class="orbit o1">✦</span><span class="orbit o2">✳</span><span class="orbit o3">★</span><div class="cake"><i class="candle"></i><i class="flame"></i></div></div>
+</section>
+<section class="rsvp"><h2>YOU<br>IN?</h2><a class="button" id="rsvp" href="#" target="_blank">RSVP / COUNT ME IN ↗</a></section>
+<footer><span>Made for a very good birthday</span><span>Bring your best energy ✳</span></footer>
+<script>
+const params=new URLSearchParams(location.search);
+const name=params.get('name')||'[Birthday Name]';
+const date=params.get('date')||'[Day, Date]';
+const time=params.get('time')||'[Time]';
+const venue=params.get('venue')||'[Venue / Address]';
+document.querySelectorAll('.row strong').forEach((el,i)=>{el.textContent=[name,date,time,venue,'[Your Dress Code]'][i]});
+const msg=encodeURIComponent(`Hey! I'm RSVP-ing for ${name}'s birthday party on ${date} at ${venue}. Count me in!`);
+document.getElementById('rsvp').href='https://wa.me/?text='+msg;
+</script>
+</body></html>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 760" role="img" aria-label="Royal Nikah Groom Portrait Illustration">
+  <defs>
+    <linearGradient id="bgGradG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#062118"/>
+      <stop offset="55%" stop-color="#0c3629"/>
+      <stop offset="100%" stop-color="#041711"/>
+    </linearGradient>
+    <radialGradient id="haloGradG" cx="50%" cy="36%" r="46%">
+      <stop offset="0%" stop-color="#e8cfa0" stop-opacity="0.28"/>
+      <stop offset="65%" stop-color="#d6b36c" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#062118" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldGradG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2deb2"/>
+      <stop offset="45%" stop-color="#d6b36c"/>
+      <stop offset="100%" stop-color="#a8823c"/>
+    </linearGradient>
+    <linearGradient id="sherwaniGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#faf5ea"/>
+      <stop offset="55%" stop-color="#ede2cd"/>
+      <stop offset="100%" stop-color="#d5c09b"/>
+    </linearGradient>
+    <pattern id="girihG" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M30 0 L37.5 22.5 L60 30 L37.5 37.5 L30 60 L22.5 37.5 L0 30 L22.5 22.5 Z" fill="none" stroke="#d6b36c" stroke-width="0.6" stroke-opacity="0.18"/>
+      <circle cx="30" cy="30" r="8" fill="none" stroke="#d6b36c" stroke-width="0.5" stroke-opacity="0.14"/>
+    </pattern>
+  </defs>
+
+  <rect width="600" height="760" fill="url(#bgGradG)"/>
+  <rect width="600" height="760" fill="url(#girihG)"/>
+  <rect width="600" height="760" fill="url(#haloGradG)"/>
+
+  <!-- Mosque Pointed Arch Frame -->
+  <path d="M54 726 L54 270 C54 148 165 76 300 42 C435 76 546 148 546 270 L546 726 Z" fill="none" stroke="url(#goldGradG)" stroke-width="2" stroke-opacity="0.75"/>
+  <path d="M70 710 L70 278 C70 165 174 96 300 62 C426 96 530 165 530 278 L530 710 Z" fill="none" stroke="url(#goldGradG)" stroke-width="1" stroke-opacity="0.45" stroke-dasharray="4 4"/>
+
+  <!-- Geometric 8-Pointed Star Medallion at Apex -->
+  <g transform="translate(300, 112)">
+    <rect x="-12" y="-12" width="24" height="24" fill="none" stroke="url(#goldGradG)" stroke-width="1.5"/>
+    <rect x="-12" y="-12" width="24" height="24" fill="none" stroke="url(#goldGradG)" stroke-width="1.5" transform="rotate(45)"/>
+    <circle cx="0" cy="0" r="4" fill="url(#goldGradG)"/>
+  </g>
+
+  <!-- Subtle Architectural Columns -->
+  <line x1="92" y1="290" x2="92" y2="710" stroke="url(#goldGradG)" stroke-width="1" stroke-opacity="0.25"/>
+  <line x1="508" y1="290" x2="508" y2="710" stroke="url(#goldGradG)" stroke-width="1" stroke-opacity="0.25"/>
+
+  <!-- Dignified Groom Silhouette in Royal Ivory Sherwani & Safa/Turban -->
+  <!-- Turban / Safa with Kalgi Crest -->
+  <path d="M242 248 C236 205 262 178 300 176 C338 178 364 205 358 248 C340 236 260 236 242 248 Z" fill="#faf5ea" stroke="url(#goldGradG)" stroke-width="1.8"/>
+  <path d="M245 224 Q300 202 356 226" fill="none" stroke="url(#goldGradG)" stroke-width="1.5"/>
+  <path d="M250 238 Q300 218 352 238" fill="none" stroke="#0d3b2d" stroke-width="2" stroke-opacity="0.5"/>
+  <!-- Emerald & Gold Kalgi Brooch -->
+  <ellipse cx="322" cy="196" rx="7" ry="11" fill="#0d3b2d" stroke="url(#goldGradG)" stroke-width="1.8"/>
+  <path d="M322 185 C326 168 336 160 344 156 C334 166 328 176 324 185 Z" fill="url(#goldGradG)"/>
+
+  <!-- Head & Neck Silhouette -->
+  <path d="M254 246 C252 292 268 334 300 340 C332 334 348 292 346 246 Z" fill="#13382c" stroke="url(#goldGradG)" stroke-width="1.6"/>
+  <rect x="278" y="334" width="44" height="32" fill="#13382c"/>
+
+  <!-- Royal Sherwani Coat -->
+  <path d="M274 362 L212 396 C194 408 184 436 176 492 L154 710 L446 710 L424 492 C416 436 406 408 388 396 L326 362 Z" fill="url(#sherwaniGrad)" stroke="url(#goldGradG)" stroke-width="1.8"/>
+
+  <!-- Bandhgala Collar & Gold Buttons -->
+  <path d="M272 362 L300 374 L328 362 L328 386 L300 398 L272 386 Z" fill="#faf5ea" stroke="url(#goldGradG)" stroke-width="1.8"/>
+  <line x1="300" y1="398" x2="300" y2="710" stroke="#b89348" stroke-width="1.4"/>
+  <circle cx="300" cy="422" r="4" fill="#0d3b2d" stroke="url(#goldGradG)" stroke-width="1.3"/>
+  <circle cx="300" cy="462" r="4" fill="#0d3b2d" stroke="url(#goldGradG)" stroke-width="1.3"/>
+  <circle cx="300" cy="502" r="4" fill="#0d3b2d" stroke="url(#goldGradG)" stroke-width="1.3"/>
+  <circle cx="300" cy="542" r="4" fill="#0d3b2d" stroke="url(#goldGradG)" stroke-width="1.3"/>
+  <circle cx="300" cy="582" r="4" fill="#0d3b2d" stroke="url(#goldGradG)" stroke-width="1.3"/>
+
+  <!-- Emerald Pocket Square & Gold Mala -->
+  <polygon points="344,458 370,458 365,440 349,444" fill="#0d3b2d" stroke="url(#goldGradG)" stroke-width="1.2"/>
+  <path d="M270 388 Q300 470 330 388" fill="none" stroke="#0d3b2d" stroke-width="2.2" stroke-opacity="0.75"/>
+  <path d="M266 392 Q300 492 334 392" fill="none" stroke="url(#goldGradG)" stroke-width="1.6" stroke-dasharray="3 3"/>
+
+  <!-- Royal Stole (Doshala) Draping -->
+  <path d="M244 378 L218 710 L258 710 L272 396 Z" fill="#0d3b2d" fill-opacity="0.88" stroke="url(#goldGradG)" stroke-width="1.5"/>
+</svg>

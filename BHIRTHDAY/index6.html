@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Birthday Celebration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f8ead7;--muted:#d8c2ae;--gold:#e5bd76;--rose:#b86a72;--night:#100d18;--wine:#321525}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--night);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% 0%,#4b243a 0,transparent 50%),radial-gradient(ellipse at 5% 80%,#2a1a2c 0,transparent 45%),linear-gradient(135deg,#100d18,#21101e 55%,#0d0b13)}
+.grain{position:fixed;inset:0;z-index:10;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E")}
+.topbar{position:absolute;top:0;left:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:25px 6vw;z-index:3;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#d9c2a2}
+.brand{font-family:'Playfair Display';font-size:15px;letter-spacing:2px;color:var(--gold)}
+.hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding:100px 20px 70px;position:relative;overflow:hidden}
+.orbit{position:absolute;width:min(72vw,660px);aspect-ratio:1;border:1px solid #d6ad6b55;border-radius:50%;box-shadow:0 0 90px #b66c6730,inset 0 0 90px #b66c6718}
+.orbit:before,.orbit:after{content:"";position:absolute;inset:6%;border:1px solid #d6ad6b33;border-radius:50%}.orbit:after{inset:14%;border-style:dashed}
+.hero-content{position:relative;z-index:2;max-width:760px}
+.kicker{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);font-weight:700}
+.hero h1{font:400 clamp(62px,11vw,126px)/.92 'Great Vibes',cursive;color:#f4d7a3;margin:25px 0 10px;text-shadow:0 5px 35px #e5bd7640}
+.hero h1 span{display:block;font:400 clamp(22px,3vw,34px) 'Playfair Display';letter-spacing:5px;margin:18px 0;color:#f8ead7}
+.hero-copy{font:400 clamp(16px,2vw,20px) 'Playfair Display';color:#dfcbb8;line-height:1.8;margin:25px auto 32px;max-width:520px}
+.gold-line{width:130px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:25px auto}
+.btn{border:1px solid #d9b16e;background:linear-gradient(135deg,#a95d67,#78404f);color:#fff4df;padding:14px 25px;border-radius:40px;text-transform:uppercase;letter-spacing:2px;font:700 10px 'DM Sans';cursor:pointer;transition:.25s;box-shadow:0 8px 25px #0005}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px #c17a6540}
+.scroll{display:block;margin-top:50px;color:#c8ac88;font-size:9px;letter-spacing:3px;text-transform:uppercase}
+.section{padding:95px 20px;text-align:center;max-width:1050px;margin:auto}
+.section-label{color:var(--gold);font-size:10px;letter-spacing:4px;text-transform:uppercase;font-weight:700}
+.section h2{font:400 clamp(36px,6vw,62px) 'Playfair Display';margin:14px 0;color:#f6e6d0}
+.section p.lead{max-width:600px;margin:0 auto 35px;color:#cdb9a9;font:16px/1.8 'Playfair Display'}
+.card-wrap{display:flex;justify-content:center;margin:42px auto 0;perspective:1000px}
+.envelope{width:min(90vw,520px);height:310px;position:relative;cursor:pointer;filter:drop-shadow(0 25px 35px #0008);transition:transform .5s}
+.envelope:hover{transform:translateY(-7px)}
+.env-back{position:absolute;inset:0;background:linear-gradient(135deg,#7d3c50,#492238);border:1px solid #d8b36e;border-radius:8px}
+.letter{position:absolute;left:8%;right:8%;bottom:8px;height:88%;background:#f6e6ca;color:#642d3b;padding:28px 18px;transition:transform .8s cubic-bezier(.2,.8,.2,1);border:1px solid #d7b777;z-index:1}
+.letter .script{font:42px 'Great Vibes';color:#9d4e5b}.letter p{font:12px/1.7 'Playfair Display'}
+.flap{position:absolute;z-index:3;top:0;left:0;width:0;height:0;border-left: min(45vw,260px) solid transparent;border-right:min(45vw,260px) solid transparent;border-top:170px solid #a76570;transform-origin:top;transition:transform .7s;filter:drop-shadow(0 2px 1px #d8b36e)}
+.env-front{position:absolute;z-index:2;inset:0;background:linear-gradient(145deg,#74374d,#3d1d32);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);border-radius:8px;border:1px solid #d8b36e}
+.seal{position:absolute;z-index:4;left:50%;top:52%;transform:translate(-50%,-50%);width:55px;height:55px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f5dba1,#a56a3c 75%);border:2px solid #f1d69a;display:grid;place-items:center;color:#6b2e3a;font:24px 'Playfair Display';transition:.5s}
+.envelope.open .flap{transform:rotateX(180deg);z-index:0}.envelope.open .letter{transform:translateY(-175px);z-index:4}.envelope.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.3)}
+.hint{font-size:10px;letter-spacing:2px;color:#d8b987;margin-top:22px;text-transform:uppercase}
+.wish-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.wish{padding:30px 22px;border:1px solid #c69a5a55;background:linear-gradient(145deg,#ffffff0c,#ffffff03);border-radius:5px}
+.wish .icon{font-size:28px;color:var(--gold)}.wish h3{font:500 21px 'Playfair Display';margin:14px 0 8px}.wish p{font-size:13px;line-height:1.7;color:#cdb9a9;margin:0}
+.countdown{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:35px 0}.timebox{width:110px;padding:18px 10px;border:1px solid #c69a5a66;background:#ffffff08;border-radius:5px}.timebox strong{display:block;font:400 38px 'Playfair Display';color:#f2d49a}.timebox span{font-size:9px;letter-spacing:2px;color:#cdb9a9}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:40px auto;max-width:800px}.gallery div{height:230px;border:1px solid #d8b36e66;background:linear-gradient(135deg,#5a3045,#b16d72 50%,#241626);display:grid;place-items:center;color:#f4d7a3;font:34px 'Great Vibes';overflow:hidden;position:relative}.gallery div:nth-child(2),.gallery div:nth-child(5){transform:translateY(25px)}.gallery div:after{content:"✦";position:absolute;bottom:12px;right:16px;color:#f3d69d}
+.message{max-width:700px;margin:35px auto;padding:45px 28px;border:1px solid #c69a5a66;background:linear-gradient(145deg,#ffffff0c,#ffffff03);position:relative}.message:before,.message:after{content:"✧";position:absolute;color:var(--gold);font-size:28px}.message:before{top:12px;left:16px}.message:after{bottom:12px;right:16px}.message p{font:italic 20px/1.8 'Playfair Display';color:#ead7c4}
+.footer{padding:65px 20px;text-align:center;background:#090810;border-top:1px solid #c69a5a55}.footer .script{font:52px 'Great Vibes';color:#f0d19a}.footer p{font-size:9px;letter-spacing:3px;color:#bda78f}
+.confetti{position:fixed;top:-20px;width:8px;height:13px;z-index:20;pointer-events:none;animation:fall linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.1}}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;background:#f5e2c3;color:#512437;padding:12px 18px;border-radius:30px;font-size:12px;z-index:30;transition:.3s}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:650px){.topbar{padding:18px 20px}.hero{min-height:90vh}.wish-grid{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}.gallery div{height:170px}.gallery div:nth-child(2),.gallery div:nth-child(5){transform:none}.envelope{height:265px}.flap{border-top-width:145px}.envelope.open .letter{transform:translateY(-145px)}.section{padding:70px 18px}}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<nav class="topbar"><div class="brand">THE CELEBRATION</div><div>AN INVITATION TO JOY</div></nav>
+<header class="hero">
+<div class="orbit"></div>
+<div class="hero-content">
+<div class="kicker">A day made extraordinary</div>
+<h1>Let’s Celebrate<span>YOUR SPECIAL DAY</span></h1>
+<div class="gold-line"></div>
+<p class="hero-copy">A little sparkle, a lot of love, and a beautiful reason to celebrate. You are invited to make this day unforgettable.</p>
+<button class="btn" onclick="document.querySelector('#surprise').scrollIntoView({behavior:'smooth'})">Discover the surprise</button>
+<span class="scroll">Scroll to explore &nbsp; ↓</span>
+</div></header>
+
+<section class="section" id="surprise">
+<div class="section-label">A little something for you</div><h2>Your Birthday Invitation</h2>
+<p class="lead">Tap the envelope to open your personal invitation. The celebration is waiting inside.</p>
+<div class="card-wrap"><div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open birthday invitation">
+<div class="env-back"></div><div class="letter"><div class="script">You’re Invited!</div><p>To a night of laughter, wishes, music and memories.</p><p><b>THE BIRTHDAY CELEBRATION</b><br>Saturday · 7:00 PM<br>Your favourite place</p><p>Dress up, show up, and let’s make magic.</p></div>
+<div class="flap"></div><div class="env-front"></div><div class="seal">✦</div></div></div>
+<div class="hint" id="hint">Tap the envelope to open</div>
+</section>
+
+<section class="section">
+<div class="section-label">The details</div><h2>Make a Wish</h2><p class="lead">Every birthday deserves a little magic. Here’s what’s in store.</p>
+<div class="wish-grid">
+<div class="wish"><div class="icon">✧</div><h3>Golden Moments</h3><p>Beautiful company, heartfelt wishes and moments worth remembering.</p></div>
+<div class="wish"><div class="icon">♬</div><h3>Music & Magic</h3><p>Good music, a lively dance floor and a night full of joy.</p></div>
+<div class="wish"><div class="icon">❀</div><h3>Sweet Surprises</h3><p>A little sparkle, a birthday cake and surprises along the way.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label">The big moment</div><h2>Counting Down</h2><p class="lead">Until the candles glow and the celebration begins.</p>
+<div class="countdown" id="countdown">
+<div class="timebox"><strong id="days">00</strong><span>DAYS</span></div><div class="timebox"><strong id="hours">00</strong><span>HOURS</span></div><div class="timebox"><strong id="minutes">00</strong><span>MINUTES</span></div><div class="timebox"><strong id="seconds">00</strong><span>SECONDS</span></div>
+</div><p style="font-size:11px;color:#bca78f">Demo countdown date: January 1, 2027. Update it in the script with your event date.</p>
+</section>
+
+<section class="section">
+<div class="section-label">Little memories</div><h2>Moments to Treasure</h2><p class="lead">A gallery of celebration, sparkle and smiles. Replace these panels with your favourite photos.</p>
+<div class="gallery"><div>Cheers!</div><div>Shine</div><div>Celebrate</div><div>Memories</div><div>Joy</div><div>Forever</div></div>
+</section>
+
+<section class="section">
+<div class="section-label">From the heart</div><h2>A Birthday Wish</h2>
+<div class="message"><p>May your year ahead be filled with beautiful beginnings, unexpected joys, endless laughter and all the love your heart can hold. Tonight, the world celebrates you.</p><div class="gold-line"></div><div style="font:34px 'Great Vibes';color:#e5bd76">With love, always</div></div>
+<button class="btn" onclick="celebrate()">✨ Make it sparkle</button>
+<button class="btn" style="margin-left:8px" onclick="shareInvite()">Share Invitation</button>
+</section>
+
+<footer class="footer"><div class="script">Happy Birthday</div><p>MADE WITH LOVE · CELEBRATE EVERY MOMENT</p></footer>
+<div class="toast" id="toast">Invitation link copied!</div>
+<script>
+const envelope=document.getElementById('envelope');
+function toggleEnvelope(){envelope.classList.toggle('open');document.getElementById('hint').textContent=envelope.classList.contains('open')?'Your invitation is open ✨':'Tap the envelope to open';if(envelope.classList.contains('open'))celebrate();}
+envelope.addEventListener('click',toggleEnvelope);
+envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleEnvelope();}});
+function celebrate(){const colors=['#f4d49a','#d98c8b','#fff0d2','#b96c7b','#e9b95f'];for(let i=0;i<90;i++){const p=document.createElement('i');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.background=colors[Math.floor(Math.random()*colors.length)];p.style.animationDuration=(2.5+Math.random()*3)+'s';p.style.animationDelay=(Math.random()*.8)+'s';p.style.transform=`rotate(${Math.random()*360}deg)`;document.body.appendChild(p);setTimeout(()=>p.remove(),6500)}}
+const target=new Date('2027-01-01T19:00:00');
+function tick(){let d=Math.max(0,target-new Date());let days=Math.floor(d/86400000);let hours=Math.floor(d/3600000)%24;let mins=Math.floor(d/60000)%60;let secs=Math.floor(d/1000)%60;document.getElementById('days').textContent=String(days).padStart(2,'0');document.getElementById('hours').textContent=String(hours).padStart(2,'0');document.getElementById('minutes').textContent=String(mins).padStart(2,'0');document.getElementById('seconds').textContent=String(secs).padStart(2,'0')}
+tick();setInterval(tick,1000);
+function showToast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2200)}
+async function shareInvite(){try{await navigator.clipboard.writeText(location.href);showToast('Invitation link copied!')}catch(e){showToast('Copy this page link from your browser address bar.')}}
+</script>
+</body></html>
