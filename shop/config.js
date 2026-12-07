@@ -419,6 +419,67 @@ window.ROYAL_INVITE_CONFIG = {
         "Personalize Arabic/English blessings, Nikah & Walima dates, Masjid/banquet locations, parent names, and RSVP contact."
     },
 
+
+
+
+    {
+  id: "wed-11",
+  type: "wedding",
+  name: "Aanya & Aarav — Royal Wedding Invitation",
+  shortDescription:
+    "Ultra-luxury Royal Indian Wedding invitation featuring cinematic palace entrance, interactive 3D scrapbook, royal burgundy and champagne gold aesthetics, and a complete five-day wedding celebration.",
+
+  description:
+    "Experience a magnificent Royal Indian Wedding invitation in deep burgundy, champagne gold, and ivory. Featuring a cinematic palace entrance video, interactive 3D page-turning scrapbook, personalized couple portraits, live wedding countdown, five grand ceremony invitations, love story timeline, photo and video gallery, venue guide with Google Maps directions, WhatsApp RSVP, and interactive guest wishes wall.",
+
+  categories: [
+    "Royal Wedding",
+    "Luxury",
+    "Indian Traditional",
+    "Cinematic"
+  ],
+
+  defaultPackageId: "luxury",
+  startingPrice: 799,
+  featured: true,
+
+  previewPath: "WEDDING/card11/index.html",
+  thumbnail: "shop/thumbnails/wedding-11.webp",
+
+  galleryImages: [
+    "shop/thumbnails/wedding-11.webp",
+    "WEDDING/card11/assets/images/couple-hero.jpg",
+    "WEDDING/card11/assets/images/bride-portrait.jpg",
+    "WEDDING/card11/assets/images/groom-portrait.jpg",
+    "WEDDING/card11/assets/images/couple-engagement.jpg",
+    "WEDDING/card11/assets/images/palace-venue.jpg",
+    "WEDDING/card11/assets/images/event-wedding.jpg",
+    "WEDDING/card11/assets/images/event-reception.jpg"
+  ],
+
+  features: [
+    "Cinematic Royal Palace Entrance Video",
+    "Interactive 3D Page-Turning Wedding Scrapbook",
+    "Personalized Bride & Groom Portraits",
+    "Royal Burgundy & Champagne Gold Theme",
+    "Live Wedding Countdown",
+    "Five Grand Wedding Ceremony Invitations",
+    "Interactive Love Story Timeline",
+    "12-Photo Interactive Gallery",
+    "Wedding Films & Video Gallery",
+    "Venue Guide with Google Maps Directions",
+    "WhatsApp-Integrated RSVP System",
+    "Interactive Guest Wishes Wall",
+    "Background Music & Royal Ambient Audio",
+    "Fully Responsive Mobile-Friendly Design"
+  ],
+
+  customizationInfo:
+    "Personalize bride and groom names, parents' names, couple portraits, wedding date, five ceremony schedules, venue details, Google Maps location, love story memories, gallery photos, background music, RSVP WhatsApp number, and wedding invitation messages."
+},
+
+    
+
     // ========================================================================
     // BIRTHDAY INVITATION CARDS (11 DESIGNS)
     // ========================================================================
