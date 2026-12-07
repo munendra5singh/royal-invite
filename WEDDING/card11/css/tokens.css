@@ -1,0 +1,54 @@
+/* ==========================================================================
+   LUXURY INDIAN WEDDING SWIPE-CARD PALETTE
+   Blush Pink · Soft Rose · Warm Cream · Ivory · Burgundy · Champagne Gold
+   ========================================================================== */
+:root {
+  /* Core Palette */
+  --blush-light: #fbf1f2;
+  --blush-pink: #f4dfe1;
+  --blush-deep: #e8c7cb;
+  --soft-rose: #c77d85;
+  --soft-rose-dark: #9c535d;
+
+  --ivory: #fffcf7;
+  --warm-cream: #f8f0e4;
+  --warm-cream-deep: #efe1cd;
+
+  --burgundy: #581122;
+  --burgundy-deep: #390814;
+  --burgundy-rich: #6e1a2e;
+
+  --champagne: #dfc08b;
+  --champagne-light: #f5e3bf;
+  --antique-gold: #b58946;
+  --antique-gold-dark: #876028;
+
+  /* Ink */
+  --ink-dark: #2c1216;
+  --ink-body: #553137;
+  --ink-muted: #825d62;
+  --ink-on-dark: #fff9f2;
+  --ink-on-dark-muted: #ead3c4;
+
+  /* Shadows & Radii */
+  --radius-card: 26px;
+  --radius-inner: 18px;
+  --radius-pill: 999px;
+  --shadow-card-active: 0 24px 56px rgba(57, 8, 20, 0.16), 0 6px 18px rgba(57, 8, 20, 0.08);
+  --shadow-card-dark: 0 26px 58px rgba(18, 3, 7, 0.45);
+  --border-rose: rgba(156, 83, 93, 0.22);
+  --border-gold: rgba(223, 192, 139, 0.42);
+
+  /* Typography */
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-crest: "Cinzel", "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Great Vibes", "Cormorant Garamond", Georgia, cursive;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Compact App Rhythm */
+  --container-max: 1200px;
+  --section-pad: clamp(38px, 5.5vw, 66px);
+  --ease-spring: cubic-bezier(0.22, 1.12, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}

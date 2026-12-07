@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Royal Wedding Invitation</title>
+    <meta
+      name="description"
+      content="An interactive swipeable luxury Indian wedding invitation & 3D floating photography gallery for Aanya Sharma & Aarav Mehta."
+    />
+    <meta name="theme-color" content="#581122" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Royal Wedding Invitation" />
+    <meta
+      property="og:description"
+      content="Swipe through our royal wedding celebrations, memories, and RSVP."
+    />
+    <meta property="og:image" content="assets/images/couple-hero.jpg" />
+
+    <!-- Preload Hero Photography for Zero-Shift Handoff -->
+    <link rel="preload" as="image" href="assets/images/couple-hero.jpg" />
+
+    <!-- Luxury Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/swipe-deck.css" />
+    <link rel="stylesheet" href="css/sections.css" />
+  </head>
+  <body>
+    <a href="#mainContent" class="skip-link">Skip to invitation</a>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <canvas class="ambient-canvas" id="ambientCanvas" aria-hidden="true"></canvas>
+    <div class="floating-florals" id="floatingFlorals" aria-hidden="true"></div>
+
+    <!-- ====================================================================
+         CINEMATIC VIDEO INTRODUCTION OVERLAY (PRESERVED)
+         ==================================================================== -->
+    <section
+      class="intro-overlay"
+      id="introOverlay"
+      aria-label="Cinematic Royal Wedding Introduction"
+    >
+      <div class="intro-video-stage">
+        <div class="intro-video-backdrop" id="introBackdrop" aria-hidden="true"></div>
+        <video
+          class="intro-video"
+          id="introVideo"
+          playsinline
+          preload="metadata"
+          poster="assets/images/intro-poster.jpg"
+        >
+          <source id="introVideoSource" src="gemini_generated_video_f1a6e87a.mp4" type="video/mp4" />
+        </video>
+        <div class="intro-cine-vignette" id="introCineVignette" aria-hidden="true"></div>
+        <div class="intro-golden-bloom" id="introGoldenBloom" aria-hidden="true"></div>
+        <div class="intro-color-wash" id="introColorWash" aria-hidden="true"></div>
+        <div class="intro-light-sweep" id="introLightSweep" aria-hidden="true"></div>
+        <canvas class="intro-cine-particles" id="introCineParticles" aria-hidden="true"></canvas>
+      </div>
+
+      <!-- Phase 4-6: 3D Invitation Card Reveal & Fullscreen Expansion -->
+      <div class="intro-3d-stage" id="intro3dStage" aria-hidden="true">
+        <div class="intro-3d-expand-bg" id="intro3dExpandBg" aria-hidden="true"></div>
+        <article class="intro-3d-card" id="intro3dCard" aria-label="Royal Wedding Invitation Reveal">
+          <div class="intro-3d-card__border" aria-hidden="true"></div>
+          <svg class="intro-3d-card__floral" viewBox="0 0 180 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 24H66M114 24H168" stroke="currentColor" stroke-width="1" opacity="0.65" />
+            <path d="M90 6C96 15 104 20 104 26C104 32 98 37 90 37C82 37 76 32 76 26C76 20 84 15 90 6Z" stroke="currentColor" stroke-width="1.2" />
+            <circle cx="90" cy="25" r="3" fill="currentColor" />
+          </svg>
+
+          <p class="cine-reveal-item cine-sanskrit" id="cineSanskrit">ॐ श्री गणेशाय नमः · शुभ विवाह</p>
+          <h2 class="cine-reveal-names">
+            <span class="cine-reveal-item cine-bride" id="cineBride">Aanya Sharma</span>
+            <span class="cine-reveal-item cine-groom" id="cineGroom"><em>&amp;</em> Aarav Mehta</span>
+          </h2>
+          <p class="cine-reveal-item cine-date" id="cineDate">18 February 2027 · The Royal Raj Vilas Palace, Jaipur</p>
+          <p class="cine-reveal-item cine-message" id="cineMessage">
+            With the blessings of our elders and loved ones, we joyfully invite you to celebrate the union of Aanya &amp; Aarav.
+          </p>
+          <div class="cine-reveal-item cine-cta-wrap">
+            <button type="button" class="btn btn--gold" id="cineEnterBtn">
+              Enter the Celebration ✦
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <div class="intro-curtain" id="introCurtain">
+        <div class="intro-poster-bg" aria-hidden="true">
+          <img src="assets/images/intro-poster.jpg" alt="" />
+          <img src="assets/images/couple-hero.jpg" alt="" />
+        </div>
+        <div class="intro-poster-scrim" aria-hidden="true"></div>
+
+        <div class="intro-poster-card">
+          <p class="intro-handwritten" id="introSanskrit">The Royal Wedding Invitation</p>
+          <h1 class="intro-curtain__title" id="introNames">Aanya &amp; Aarav</h1>
+          <p class="intro-curtain__date" id="introDate">18 February 2027</p>
+
+          <div class="intro-curtain__actions">
+            <button
+              type="button"
+              class="btn btn--gold"
+              id="enterCelebrationBtn"
+              aria-label="Play cinematic wedding introduction and enter celebration"
+            >
+              ▶ Enter Celebration
+            </button>
+            <button
+              type="button"
+              class="btn btn--outline btn--sm"
+              id="skipIntroBtn"
+              aria-label="Skip video and view swipeable wedding cards"
+            >
+              Open Cards Directly →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="intro-loader" id="introLoader" role="status" aria-live="polite">
+        <div class="intro-loader__ring" aria-hidden="true"></div>
+        <span>Unveiling the Palace Doors…</span>
+      </div>
+
+      <div class="intro-controls" id="introControls">
+        <button type="button" class="btn btn--outline btn--sm" id="introMuteBtn" aria-pressed="false">
+          🔊 Sound On
+        </button>
+        <div class="intro-progress-wrap" aria-hidden="true">
+          <div class="intro-progress-bar" id="introProgressBar"></div>
+        </div>
+        <button type="button" class="btn btn--gold btn--sm" id="introSkipPlayingBtn">
+          Enter Invitation →
+        </button>
+      </div>
+
+      <div class="intro-error" id="introError" role="alert">
+        <h3>Royal Invitation Ready</h3>
+        <p>The video could not start automatically. Tap below to enter the interactive wedding cards.</p>
+        <button type="button" class="btn btn--gold" id="introErrorContinueBtn">Open Invitation ✦</button>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         COMPACT TOP NAVIGATION
+         ==================================================================== -->
+    <header class="royal-nav" id="royalNav">
+      <div class="container royal-nav__inner">
+        <a href="#hero" class="royal-nav__brand" id="navBrand">Royal Wedding</a>
+
+        <nav aria-label="Primary sections">
+          <ul class="royal-nav__links" id="navLinks">
+            <li><a href="#hero">Invite</a></li>
+            <li><a href="#couple">Couple</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#story">Story</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#families">Family</a></li>
+            <li><a href="#venue">Venue</a></li>
+            <li><a href="#moments">Moments</a></li>
+            <li><a href="#rsvp">RSVP</a></li>
+          </ul>
+        </nav>
+
+        <div class="royal-nav__actions">
+          <button
+            type="button"
+            class="nav-icon-btn"
+            data-replay-intro
+            aria-label="Replay introduction film"
+          >
+            ↺ <span class="nav-replay-label">Replay </span>Film
+          </button>
+          <button
+            type="button"
+            class="nav-icon-btn"
+            id="navAudioToggle"
+            aria-label="Toggle background music"
+            aria-pressed="false"
+          >
+            ♪ Music
+          </button>
+          <button
+            type="button"
+            class="nav-icon-btn nav-menu-toggle"
+            id="navMenuToggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="navLinks"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="mainContent">
+      <!-- ==================================================================
+           SECTION 1: HERO INVITATION CARD + LIVE COUNTDOWN
+           ================================================================== -->
+      <section class="hero-app-section" id="hero" aria-label="Royal Wedding Invitation">
+        <div class="container">
+          <div class="hero-invite-card">
+            <img
+              src="assets/images/couple-hero.jpg"
+              alt="Royal wedding couple beneath floral arch"
+              class="hero-invite-card__bg"
+              id="heroPosterImg"
+            />
+            <div class="hero-invite-card__scrim" aria-hidden="true"></div>
+
+            <!-- Decorative Floral SVG -->
+            <svg
+              class="hero-invite-card__floral"
+              viewBox="0 0 160 160"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path d="M25 135C52 96 86 72 135 58M54 130C74 102 98 88 132 82" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+              <path d="M135 58C142 46 154 46 156 56C149 67 139 66 135 58Z" stroke="currentColor" stroke-width="1.1" />
+              <circle cx="135" cy="58" r="2.5" fill="currentColor" />
+            </svg>
+
+            <div class="hero-invite-card__body">
+              <div>
+                <p class="hero-invite__sanskrit" id="heroSanskrit">ॐ श्री गणेशाय नमः · शुभ विवाह</p>
+                <p class="hero-invite__script">Together with our families</p>
+                <h2 class="hero-invite__names">
+                  <span id="heroBrideName">Aanya</span> &amp;
+                  <span id="heroGroomName">Aarav</span>
+                </h2>
+                <div class="hero-invite__meta">
+                  <span id="heroDate">18 February 2027</span>
+                  <span aria-hidden="true">✦</span>
+                  <span id="heroVenue">The Royal Raj Vilas Palace, Jaipur</span>
+                </div>
+                <div class="hero-invite__actions">
+                  <a href="#couple" class="btn btn--gold">Enter Celebration ↘</a>
+                  <button type="button" class="btn btn--outline btn--sm" data-replay-intro>
+                    ↺ Replay Film
+                  </button>
+                </div>
+              </div>
+
+              <div class="hero-countdown-pill" role="timer" aria-live="polite">
+                <div class="hero-countdown-pill__grid">
+                  <div><strong id="cdDays">00</strong><span>Days</span></div>
+                  <div><strong id="cdHours">00</strong><span>Hrs</span></div>
+                  <div><strong id="cdMinutes">00</strong><span>Min</span></div>
+                  <div><strong id="cdSeconds">00</strong><span>Sec</span></div>
+                </div>
+                <p class="hero-countdown-pill__status" id="cdStatus">Countdown</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SECTION 2: BRIDE & GROOM REVEAL CARDS (SWIPEABLE)
+           ================================================================== -->
+      <section class="deck-section deck-section--blush" id="couple" aria-labelledby="coupleHeading">
+        <div class="container">
+          <div class="deck-header">
+            <div class="deck-header__titles">
+              <span class="deck-eyebrow">The Royal Couple</span>
+              <h2 class="deck-title" id="coupleHeading">Bride &amp; <em>Groom</em></h2>
+            </div>
+            <div class="deck-controls">
+              <button type="button" class="deck-arrow" data-deck-prev aria-label="Previous couple card">←</button>
+              <span class="deck-counter" data-deck-counter>01 / 02</span>
+              <button type="button" class="deck-arrow" data-deck-next aria-label="Next couple card">→</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="swipe-viewport">
+          <div class="swipe-track" id="coupleTrack"></div>
+        </div>
+        <div class="swipe-dots" data-deck-dots></div>
+        <p class="swipe-hint">Swipe or drag to reveal →</p>
+      </section>
+
+      <!-- ==================================================================
+           SECTION 3: WEDDING FESTIVITIES SWIPE CARDS
+           ================================================================== -->
+      <section class="deck-section deck-section--cream" id="events" aria-labelledby="eventsHeading">
+        <div class="container">
+          <div class="deck-header">
+            <div class="deck-header__titles">
+              <span class="deck-eyebrow">Five Celebrations</span>
+              <h2 class="deck-title" id="eventsHeading">Wedding <em>Festivities</em></h2>
+            </div>
+            <div class="deck-controls">
+              <button type="button" class="deck-arrow" data-deck-prev aria-label="Previous wedding event">←</button>
+              <span class="deck-counter" data-deck-counter>01 / 05</span>
+              <button type="button" class="deck-arrow" data-deck-next aria-label="Next wedding event">→</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="swipe-viewport">
+          <div class="swipe-track" id="eventsTrack"></div>
+        </div>
+        <div class="swipe-dots" data-deck-dots></div>
+        <p class="swipe-hint">Swipe cards →</p>
+      </section>
+
+      <!-- ==================================================================
+           SECTION 4: OUR LOVE STORY MEMORY CARDS (SWIPEABLE)
+           ================================================================== -->
+      <section class="deck-section deck-section--blush" id="story" aria-labelledby="storyHeading">
+        <div class="container">
+          <div class="deck-header">
+            <div class="deck-header__titles">
+              <span class="deck-eyebrow">Six Chapters</span>
+              <h2 class="deck-title" id="storyHeading">Our Love <em>Story</em></h2>
+            </div>
+            <div class="deck-controls">
+              <button type="button" class="deck-arrow" data-deck-prev aria-label="Previous memory card">←</button>
+              <span class="deck-counter" data-deck-counter>01 / 06</span>
+              <button type="button" class="deck-arrow" data-deck-next aria-label="Next memory card">→</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="swipe-viewport">
+          <div class="swipe-track" id="storyTrack"></div>
+        </div>
+        <div class="swipe-dots" data-deck-dots></div>
+        <p class="swipe-hint">Swipe memories · Tap any card to read full note →</p>
+      </section>
+
+      <!-- ==================================================================
+           SECTION 5: 3D FLOATING MAGAZINE WEDDING GALLERY
+           ================================================================== -->
+      <section class="deck-section deck-section--cream gallery-mag-section" id="gallery" aria-labelledby="galleryHeading">
+        <div class="container">
+          <div class="deck-header">
+            <div class="deck-header__titles">
+              <span class="deck-eyebrow">Royal Photography Archive</span>
+              <h2 class="deck-title" id="galleryHeading">Wedding <em>Gallery</em></h2>
+            </div>
+            <div class="gallery-header-actions" id="galleryReaderHeader" hidden>
+              <button type="button" class="btn btn--outline btn--sm" id="galleryBackCoverBtn" aria-label="Return to 3D magazine cover">
+                ← Magazine Cover
+              </button>
+            </div>
+          </div>
+
+          <!-- INITIAL 3D FLOATING MAGAZINE EXPERIENCE -->
+          <div class="mag-stage" id="galleryMagStage">
+            <div class="mag-ambient-glow" aria-hidden="true"></div>
+            <div class="mag-floating-grid" id="magFloatingGrid">
+              <figure class="mag-card mag-card--bg mag-card--1">
+                <img src="assets/images/bride-portrait.jpg" alt="Bride Aanya Sharma portrait" />
+              </figure>
+              <figure class="mag-card mag-card--bg mag-card--2">
+                <img src="assets/images/event-haldi.jpg" alt="Haldi Ceremony courtyard" />
+              </figure>
+              <figure class="mag-card mag-card--bg mag-card--3">
+                <img src="assets/images/event-mehndi.jpg" alt="Mehndi Celebration garden" />
+              </figure>
+              <figure class="mag-card mag-card--bg mag-card--4">
+                <img src="assets/images/groom-portrait.jpg" alt="Groom Aarav Mehta portrait" />
+              </figure>
+              <figure class="mag-card mag-card--bg mag-card--5">
+                <img src="assets/images/couple-engagement.jpg" alt="Couple engagement twilight" />
+              </figure>
+              <figure class="mag-card mag-card--bg mag-card--6">
+                <img src="assets/images/event-sangeet.jpg" alt="Sangeet Night palace ballroom" />
+              </figure>
+
+              <!-- Prominent Central Magazine Cover Card -->
+              <article class="mag-card mag-card--center" id="magCenterCard">
+                <div class="mag-center__frame">
+                  <img
+                    src="assets/images/couple-hero.jpg"
+                    alt="Aanya and Aarav beneath the royal floral arch"
+                    class="mag-center__img"
+                    id="magCenterImg"
+                  />
+                  <div class="mag-center__scrim" aria-hidden="true"></div>
+                  <div class="mag-center__overlay">
+                    <span class="mag-center__issue">Vol. I · 18 February 2027</span>
+                    <h3 class="mag-center__title">Aanya <em>&amp;</em> Aarav</h3>
+                    <p class="mag-center__sub">The Royal Raj Vilas Palace · Jaipur</p>
+                    <button
+                      type="button"
+                      class="btn btn--gold mag-explore-btn"
+                      id="galleryExploreBtn"
+                      aria-label="Explore full wedding photography magazine"
+                    >
+                      Explore ✦
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- REVEALED INTERACTIVE MAGAZINE GALLERY -->
+          <div class="mag-reader" id="galleryReader" hidden>
+            <div class="mag-reader__bar">
+              <div class="gallery-filters" id="galleryFilters" role="tablist" aria-label="Filter gallery photographs">
+                <button type="button" class="filter-pill is-active" data-filter="all">All</button>
+                <button type="button" class="filter-pill" data-filter="couple">Couple</button>
+                <button type="button" class="filter-pill" data-filter="ceremonies">Ceremonies</button>
+                <button type="button" class="filter-pill" data-filter="palace">Palace</button>
+                <button type="button" class="filter-pill" data-filter="family">Family</button>
+                <button type="button" class="filter-pill" data-filter="celebrations">Celebrations</button>
+              </div>
+              <div class="deck-controls">
+                <button type="button" class="deck-arrow" data-deck-prev aria-label="Previous photograph">←</button>
+                <span class="deck-counter" data-deck-counter>01 / 12</span>
+                <button type="button" class="deck-arrow" data-deck-next aria-label="Next photograph">→</button>
+                <button type="button" class="deck-arrow mag-close-reader" id="galleryCloseReaderBtn" aria-label="Close gallery reader and return to 3D cover">×</button>
+              </div>
+            </div>
+
+            <div class="swipe-viewport mag-reader__viewport">
+              <div class="swipe-track" id="galleryTrack"></div>
+            </div>
+            <div class="swipe-dots" data-deck-dots></div>
+            <p class="swipe-hint">Swipe photos or tap any frame for full-screen view →</p>
+          </div>
+
+          <div class="video-reel-bar" id="videoGalleryCards"></div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SECTION 6: FAMILY INTRODUCTION REVEAL CARDS
+           ================================================================== -->
+      <section class="deck-section deck-section--blush" id="families" aria-labelledby="familiesHeading">
+        <div class="container">
+          <div class="deck-header">
+            <div class="deck-header__titles">
+              <span class="deck-eyebrow">With Love &amp; Reverence</span>
+              <h2 class="deck-title" id="familiesHeading">Family <em>Introduction</em></h2>
+            </div>
+            <div class="deck-controls">
+              <button type="button" class="deck-arrow" data-deck-prev aria-label="Previous family card">←</button>
+              <span class="deck-counter" data-deck-counter>01 / 04</span>
+              <button type="button" class="deck-arrow" data-deck-next aria-label="Next family card">→</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="swipe-viewport">
+          <div class="swipe-track" id="familiesTrack"></div>
+        </div>
+        <div class="swipe-dots" data-deck-dots></div>
+      </section>
+
+      <!-- ==================================================================
+           SECTION 7: WEDDING VENUE LOCATION SWIPE CARDS
+           ================================================================== -->
+      <section class="deck-section deck-section--burgundy" id="venue" aria-labelledby="venueHeading">
+        <div class="container">
+          <div class="deck-header">
+            <div class="deck-header__titles">
+              <span class="deck-eyebrow">The Destination</span>
+              <h2 class="deck-title" id="venueHeading">Wedding <em>Venue</em></h2>
+            </div>
+            <div class="deck-controls">
+              <button type="button" class="deck-arrow" data-deck-prev aria-label="Previous venue card">←</button>
+              <span class="deck-counter" data-deck-counter>01 / 04</span>
+              <button type="button" class="deck-arrow" data-deck-next aria-label="Next venue card">→</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="swipe-viewport">
+          <div class="swipe-track" id="venueTrack"></div>
+        </div>
+        <div class="swipe-dots" data-deck-dots></div>
+      </section>
+
+      <!-- ==================================================================
+           SECTION 8: SPECIAL MOMENTS, WISHES & SHARE DECK
+           ================================================================== -->
+      <section class="deck-section deck-section--cream" id="moments" aria-labelledby="momentsHeading">
+        <div class="container">
+          <div class="deck-header">
+            <div class="deck-header__titles">
+              <span class="deck-eyebrow">Blessings &amp; Keepsakes</span>
+              <h2 class="deck-title" id="momentsHeading">Special <em>Moments</em></h2>
+            </div>
+            <div class="deck-controls">
+              <button type="button" class="deck-arrow" data-deck-prev aria-label="Previous moment card">←</button>
+              <span class="deck-counter" data-deck-counter>01 / 04</span>
+              <button type="button" class="deck-arrow" data-deck-next aria-label="Next moment card">→</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="swipe-viewport">
+          <div class="swipe-track" id="momentsTrack"></div>
+        </div>
+        <div class="swipe-dots" data-deck-dots></div>
+      </section>
+
+      <!-- ==================================================================
+           SECTION 9: COMPACT LUXURY RSVP CARD
+           ================================================================== -->
+      <section class="deck-section deck-section--blush" id="rsvp" aria-labelledby="rsvpHeading">
+        <div class="container">
+          <div class="deck-header" style="justify-content: center; text-align: center;">
+            <div class="deck-header__titles">
+              <span class="deck-eyebrow">Kindly Respond</span>
+              <h2 class="deck-title" id="rsvpHeading">Confirm Your <em>Presence</em></h2>
+            </div>
+          </div>
+
+          <div class="rsvp-compact-card">
+            <form id="rsvpForm" novalidate>
+              <div class="rsvp-grid">
+                <div class="form-field">
+                  <label for="rsvpName">Guest Name *</label>
+                  <input type="text" id="rsvpName" name="name" placeholder="Enter your full name" required autocomplete="name" />
+                  <span class="field-error" id="errRsvpName" aria-live="polite"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="rsvpPhone">Phone / WhatsApp *</label>
+                  <input type="tel" id="rsvpPhone" name="phone" placeholder="e.g. +91 98XXXXXXXX" required autocomplete="tel" />
+                  <span class="field-error" id="errRsvpPhone" aria-live="polite"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="rsvpAttendance">Attendance Confirmation *</label>
+                  <select id="rsvpAttendance" name="attendance" required>
+                    <option value="attending">Joyfully Attending</option>
+                    <option value="declining">Regretfully Unable to Attend</option>
+                  </select>
+                  <span class="field-error" id="errRsvpAttendance" aria-live="polite"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="rsvpGuests">Number of Guests *</label>
+                  <input type="number" id="rsvpGuests" name="guests" min="1" max="20" value="2" required />
+                  <span class="field-error" id="errRsvpGuests" aria-live="polite"></span>
+                </div>
+
+                <div class="form-field form-field--full">
+                  <label>Ceremonies Attending</label>
+                  <div class="rsvp-events-checks" id="rsvpEventsWrap"></div>
+                  <span class="field-error" id="errRsvpEvents" aria-live="polite"></span>
+                </div>
+
+                <div class="form-field form-field--full">
+                  <label for="rsvpMessage">Personal Message</label>
+                  <textarea id="rsvpMessage" name="message" rows="2" placeholder="Dietary notes or warm wishes…"></textarea>
+                </div>
+              </div>
+
+              <div class="rsvp-actions">
+                <button type="submit" class="btn btn--burgundy" id="rsvpSubmitBtn">Confirm RSVP</button>
+                <button type="button" class="btn btn--gold" id="rsvpWhatsappBtn">Send via WhatsApp ↗</button>
+              </div>
+
+              <div class="rsvp-feedback" id="rsvpFeedback" role="status" aria-live="polite"></div>
+              <p class="rsvp-mode-note" id="rsvpModeNote"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ====================================================================
+         COMPACT FOOTER & DOCK
+         ==================================================================== -->
+    <footer class="royal-footer">
+      <div class="container">
+        <div class="royal-footer__monogram" id="footerMonogram">A &amp; A</div>
+        <p class="royal-footer__meta" id="footerMeta">Aanya &amp; Aarav · 18 February 2027</p>
+        <div class="hero-invite__actions" style="justify-content: center;">
+          <button type="button" class="btn btn--outline btn--sm" data-replay-intro>↺ Replay Film</button>
+          <a href="#hero" class="btn btn--outline btn--sm">Top ↑</a>
+        </div>
+      </div>
+    </footer>
+
+    <aside class="audio-dock" id="audioDock" aria-label="Background music player">
+      <button type="button" class="audio-dock__btn" id="audioDockBtn" aria-label="Play or pause music" aria-pressed="false">▶</button>
+      <div class="audio-dock__meta">
+        <span class="audio-dock__label">Royal Sound</span>
+        <span class="audio-dock__title" id="audioTrackTitle">Raag Yaman · Royal Ambient</span>
+      </div>
+      <div class="audio-bars" aria-hidden="true"><span></span><span></span><span></span></div>
+    </aside>
+
+    <!-- Fullscreen Zoomable Photo Lightbox -->
+    <div class="lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Full-screen photo viewer">
+      <button type="button" class="lightbox__btn lightbox__close" id="lightboxClose" aria-label="Close photo viewer">×</button>
+      <button type="button" class="lightbox__btn lightbox__zoom" id="lightboxZoom" aria-label="Toggle image zoom" aria-pressed="false">⊕</button>
+      <button type="button" class="lightbox__btn lightbox__prev" id="lightboxPrev" aria-label="Previous photo">‹</button>
+      <div class="lightbox__stage">
+        <div class="lightbox__img-wrap">
+          <img class="lightbox__img" id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" />
+        </div>
+        <p class="lightbox__caption" id="lightboxCaption"></p>
+      </div>
+      <button type="button" class="lightbox__btn lightbox__next" id="lightboxNext" aria-label="Next photo">›</button>
+    </div>
+
+    <!-- Story Memory Detail Modal -->
+    <div class="story-modal" id="storyModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="storyModalTitle">
+      <div class="story-modal__card">
+        <button type="button" class="story-modal__close" id="storyModalClose" aria-label="Close memory details">×</button>
+        <img class="story-modal__img" id="storyModalImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" />
+        <div class="story-modal__body">
+          <p class="story-modal__meta" id="storyModalMeta"></p>
+          <h3 class="story-modal__title" id="storyModalTitle"></h3>
+          <p class="story-modal__loc" id="storyModalLoc"></p>
+          <p class="story-modal__desc" id="storyModalDesc"></p>
+        </div>
+      </div>
+    </div>
+
+    <section class="print-invite" id="printInvite" aria-hidden="true"></section>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- GSAP Animation Engine (with automatic native WAAPI fallback in intro.js) -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+
+    <!-- Scripts -->
+    <script src="config/weddingData.js"></script>
+    <script src="js/swipe-deck.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/intro.js"></script>
+    <script src="js/countdown.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/rsvp.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

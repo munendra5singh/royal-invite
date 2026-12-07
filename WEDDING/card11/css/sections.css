@@ -1,0 +1,1815 @@
+/* ==========================================================================
+   UNIQUE CARD COMPOSITIONS FOR ALL 9 COMPACT SECTIONS
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   INTRO VIDEO OVERLAY (PRESERVED + BLUSH/BURGUNDY LUXURY POSTER)
+   -------------------------------------------------------------------------- */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100svh;
+  height: 100dvh;
+  z-index: 150;
+  display: block;
+  margin: 0;
+  padding: 0;
+  background: var(--burgundy-deep);
+  overflow: hidden;
+  transition: opacity 0.85s var(--ease-smooth), visibility 0.85s var(--ease-smooth);
+}
+
+.intro-overlay.is-dismissed {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-curtain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  transition: opacity 0.75s var(--ease-smooth), visibility 0.75s var(--ease-smooth);
+}
+
+.intro-curtain.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-poster-bg {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.intro-poster-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.intro-poster-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(57, 8, 20, 0.45) 0%, rgba(57, 8, 20, 0.82) 72%, rgba(36, 4, 12, 0.94) 100%);
+}
+
+.intro-poster-card {
+  position: relative;
+  z-index: 2;
+  width: min(560px, 100%);
+  padding: clamp(28px, 5vw, 48px) clamp(22px, 4vw, 40px);
+  border-radius: 30px;
+  background: rgba(57, 8, 20, 0.62);
+  border: 1px solid var(--border-gold);
+  backdrop-filter: blur(14px);
+  text-align: center;
+  color: var(--ivory);
+  box-shadow: 0 32px 80px rgba(14, 2, 5, 0.55);
+}
+
+.intro-handwritten {
+  font-family: var(--font-script);
+  font-size: clamp(1.85rem, 4vw, 2.6rem);
+  color: var(--champagne-light);
+  margin: 0 0 4px;
+}
+
+.intro-curtain__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.3rem, 5.5vw, 3.9rem);
+  font-weight: 400;
+  line-height: 1.02;
+  margin: 0;
+  color: var(--ivory);
+}
+
+.intro-curtain__date {
+  font-size: 0.78rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  margin: 12px 0 24px;
+}
+
+.intro-curtain__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.intro-video-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.intro-video-backdrop {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 22%;
+  filter: brightness(0.75);
+}
+
+.intro-video {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 26%;
+  display: block;
+  opacity: 0;
+  transform-origin: center center;
+  will-change: transform, filter, opacity;
+  transition: opacity 0.7s ease;
+}
+
+.intro-video.is-ready { opacity: 1; }
+
+/* Phase 1-3 Atmospheric Layers */
+.intro-cine-vignette,
+.intro-golden-bloom,
+.intro-color-wash,
+.intro-light-sweep,
+.intro-cine-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.intro-cine-vignette {
+  z-index: 2;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 48%, transparent 22%, rgba(28, 4, 10, 0.88) 88%, #160307 100%);
+}
+
+.intro-golden-bloom {
+  z-index: 2;
+  opacity: 0;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(245, 227, 191, 0.48), rgba(223, 192, 139, 0.2) 34%, transparent 66%);
+  mix-blend-mode: screen;
+}
+
+.intro-color-wash {
+  z-index: 2;
+  opacity: 0;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(244, 223, 225, 0.55), transparent 55%),
+    radial-gradient(circle at 75% 75%, rgba(223, 192, 139, 0.42), transparent 55%),
+    linear-gradient(160deg, rgba(255, 252, 247, 0.65) 0%, rgba(244, 223, 225, 0.72) 48%, rgba(88, 17, 34, 0.78) 100%);
+}
+
+.intro-light-sweep {
+  z-index: 3;
+  opacity: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 32%,
+    rgba(245, 227, 191, 0.28) 46%,
+    rgba(255, 252, 247, 0.58) 50%,
+    rgba(223, 192, 139, 0.25) 54%,
+    transparent 68%
+  );
+  transform: translateX(-120%);
+}
+
+.intro-cine-particles {
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+/* Phase 4-6: 3D Royal Invitation Card & Full-Screen Expansion Stage */
+.intro-3d-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  perspective: 1600px;
+  perspective-origin: 50% 50%;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.intro-3d-stage.is-active {
+  pointer-events: auto;
+  opacity: 1;
+  visibility: visible;
+}
+
+.intro-3d-expand-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(0.32);
+  border-radius: 36px;
+  background:
+    radial-gradient(circle at 50% 25%, rgba(244, 223, 225, 0.92), rgba(248, 240, 228, 0.96) 58%, rgba(239, 225, 205, 1) 100%);
+  pointer-events: none;
+}
+
+.intro-3d-card {
+  position: relative;
+  z-index: 2;
+  width: min(560px, 92vw);
+  padding: clamp(28px, 5vw, 52px) clamp(22px, 4.5vw, 46px);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(244, 223, 225, 0.65), transparent 65%),
+    linear-gradient(165deg, #fffcf7 0%, #f8f0e4 100%);
+  color: var(--ink-dark);
+  text-align: center;
+  box-shadow:
+    0 36px 90px rgba(38, 6, 14, 0.42),
+    0 8px 26px rgba(181, 137, 70, 0.25);
+  border: 1px solid rgba(181, 137, 70, 0.55);
+  transform-style: preserve-3d;
+  opacity: 0;
+  transform: translate3d(0, 0, -420px) scale(0.28) rotateX(15deg) rotateY(-9deg);
+  will-change: transform, opacity;
+}
+
+.intro-3d-card__border {
+  position: absolute;
+  inset: 10px;
+  border-radius: 20px;
+  border: 1px solid rgba(181, 137, 70, 0.34);
+  pointer-events: none;
+}
+
+.intro-3d-card__floral {
+  width: clamp(110px, 24vw, 155px);
+  margin: 0 auto 10px;
+  color: var(--antique-gold-dark);
+}
+
+.cine-reveal-item {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.cine-sanskrit {
+  font-family: var(--font-serif);
+  font-size: clamp(0.84rem, 1.5vw, 1rem);
+  letter-spacing: 0.16em;
+  color: var(--antique-gold-dark);
+  margin: 0 0 10px;
+}
+
+.cine-reveal-names {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.04;
+  color: var(--burgundy);
+}
+
+.cine-bride,
+.cine-groom {
+  display: block;
+  font-size: clamp(2.1rem, 5.2vw, 3.6rem);
+}
+
+.cine-groom em {
+  font-family: var(--font-script);
+  font-style: normal;
+  color: var(--soft-rose-dark);
+  padding-right: 0.12em;
+}
+
+.cine-date {
+  font-size: clamp(0.72rem, 1.3vw, 0.84rem);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--soft-rose-dark);
+  margin: 0 0 12px;
+}
+
+.cine-message {
+  font-family: var(--font-serif);
+  font-size: clamp(1.06rem, 1.8vw, 1.24rem);
+  line-height: 1.62;
+  color: var(--ink-body);
+  max-width: 440px;
+  margin: 0 auto 20px;
+}
+
+.cine-cta-wrap {
+  margin-top: 6px;
+}
+
+.intro-loader {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 24px;
+  border-radius: 16px;
+  background: rgba(57, 8, 20, 0.88);
+  border: 1px solid var(--border-gold);
+  color: var(--champagne-light);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+}
+
+.intro-loader.is-active { opacity: 1; visibility: visible; }
+
+.intro-loader__ring {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid rgba(223, 192, 139, 0.2);
+  border-top-color: var(--champagne-light);
+  animation: spinSlow 0.9s linear infinite;
+}
+
+.intro-controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 14px;
+  padding: 64px clamp(16px, 4vw, 36px) max(22px, env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, transparent 0%, rgba(24, 4, 9, 0.56) 44%, rgba(24, 4, 9, 0.9) 100%);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease;
+}
+
+.intro-controls.is-visible { opacity: 1; visibility: visible; }
+
+.intro-progress-wrap {
+  flex: 1 1 120px;
+  max-width: 440px;
+  min-width: 80px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.28);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.intro-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--champagne-light);
+}
+
+.intro-error {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  width: min(400px, calc(100vw - 32px));
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--burgundy-deep);
+  border: 1px solid var(--border-gold);
+  color: var(--ivory);
+  text-align: center;
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .intro-video {
+    object-position: center 60%;
+  }
+}
+
+@media (max-width: 440px) {
+  .intro-video {
+    object-position: center 22%;
+  }
+
+  .intro-controls {
+    padding: 54px 14px max(18px, env(safe-area-inset-bottom));
+    gap: 8px;
+  }
+
+  .intro-progress-wrap {
+    order: -1;
+    flex: 1 0 100%;
+    max-width: none;
+  }
+}
+
+.intro-error.is-visible { display: block; }
+
+/* --------------------------------------------------------------------------
+   SECTION 1: COMPACT HERO INVITATION CARD
+   -------------------------------------------------------------------------- */
+/* Compact Hero section padding clears fixed top nav cleanly */
+.hero-app-section {
+  padding: 68px 0 clamp(26px, 4vw, 44px);
+  background: linear-gradient(180deg, var(--blush-light) 0%, var(--ivory) 100%);
+}
+
+.hero-invite-card {
+  position: relative;
+  min-height: clamp(500px, 78svh, 690px);
+  border-radius: 32px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  box-shadow: var(--shadow-card-active);
+  background: var(--burgundy-deep);
+}
+
+.hero-invite-card__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+}
+
+.hero-invite-card__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(57, 8, 20, 0.22) 0%, rgba(57, 8, 20, 0.14) 36%, rgba(57, 8, 20, 0.92) 92%);
+}
+
+.hero-invite-card__floral {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  width: clamp(90px, 14vw, 150px);
+  color: rgba(245, 227, 191, 0.55);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero-invite-card__body {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: clamp(22px, 4vw, 44px);
+  color: var(--ivory);
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: end;
+  gap: 24px;
+}
+
+.hero-invite__sanskrit {
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  color: var(--champagne-light);
+  margin: 0 0 6px;
+}
+
+.hero-invite__script {
+  font-family: var(--font-script);
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  color: var(--blush-pink);
+  margin: 0;
+}
+
+.hero-invite__names {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5.6vw, 4.7rem);
+  font-weight: 400;
+  line-height: 0.96;
+  margin: 2px 0 12px;
+  color: var(--ivory);
+}
+
+.hero-invite__meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 252, 247, 0.12);
+  border: 1px solid rgba(245, 227, 191, 0.35);
+  backdrop-filter: blur(8px);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.hero-invite__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Compact Live Countdown Pill Inside Hero */
+.hero-countdown-pill {
+  padding: 16px 18px;
+  border-radius: 22px;
+  background: rgba(255, 252, 247, 0.12);
+  border: 1px solid rgba(245, 227, 191, 0.3);
+  backdrop-filter: blur(12px);
+  text-align: center;
+}
+
+.hero-countdown-pill__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.hero-countdown-pill strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--champagne-light);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-countdown-pill span {
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--blush-pink);
+}
+
+.hero-countdown-pill__status {
+  margin: 10px 0 0;
+  font-size: 0.72rem;
+  color: var(--ink-on-dark-muted);
+}
+
+/* --------------------------------------------------------------------------
+   SECTION 2: BRIDE & GROOM REVEAL CARDS (ARCHED EDITORIAL PORTRAIT CARDS)
+   -------------------------------------------------------------------------- */
+.couple-reveal-card {
+  background: var(--ivory);
+  border: 1px solid var(--border-rose);
+  display: flex;
+  flex-direction: column;
+}
+
+.couple-reveal-card--groom {
+  background: linear-gradient(165deg, var(--burgundy) 0%, var(--burgundy-deep) 100%);
+  color: var(--ivory);
+  border-color: var(--border-gold);
+}
+
+.couple-reveal-card__media {
+  position: relative;
+  height: 310px;
+  padding: 14px 14px 0;
+}
+
+.couple-reveal-card__arch {
+  width: 100%;
+  height: 100%;
+  border-radius: 180px 180px 16px 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 26px rgba(57, 8, 20, 0.15);
+}
+
+.couple-reveal-card--groom .couple-reveal-card__arch {
+  border-radius: 16px 140px 16px 16px;
+}
+
+.couple-reveal-card__arch img {
+  object-position: center top;
+}
+
+.couple-reveal-card__badge {
+  position: absolute;
+  left: 28px;
+  bottom: 12px;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--burgundy);
+  color: var(--champagne-light);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.couple-reveal-card--groom .couple-reveal-card__badge {
+  background: var(--champagne-light);
+  color: var(--burgundy-deep);
+}
+
+.couple-reveal-card__body {
+  padding: 18px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.couple-reveal-card__name {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.8vw, 2.15rem);
+  font-weight: 500;
+  margin: 0;
+  line-height: 1.05;
+}
+
+.couple-reveal-card__meta {
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--soft-rose-dark);
+  margin: 4px 0 10px;
+}
+
+.couple-reveal-card--groom .couple-reveal-card__meta {
+  color: var(--champagne);
+}
+
+.couple-reveal-card__bio {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  line-height: 1.56;
+  margin: 0 0 12px;
+  opacity: 0.92;
+}
+
+.couple-reveal-card__lineage {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid rgba(156, 83, 93, 0.22);
+  font-size: 0.82rem;
+}
+
+.couple-reveal-card--groom .couple-reveal-card__lineage {
+  border-top-color: rgba(223, 192, 139, 0.24);
+}
+
+/* --------------------------------------------------------------------------
+   SECTION 3: WEDDING FESTIVITIES SWIPE DECK (EVENT-SPECIFIC COLORS)
+   -------------------------------------------------------------------------- */
+.event-swipe-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--ivory);
+  border: 1px solid var(--border-rose);
+}
+
+.event-swipe-card--haldi {
+  background: linear-gradient(170deg, #fffaf0 0%, #faeccb 100%);
+}
+
+.event-swipe-card--mehndi {
+  background: linear-gradient(170deg, #eef6f1 0%, #dcebe2 100%);
+}
+
+.event-swipe-card--sangeet {
+  background: linear-gradient(170deg, #4b1020 0%, #260710 100%);
+  color: var(--ivory);
+  border-color: var(--border-gold);
+}
+
+.event-swipe-card--wedding {
+  background: linear-gradient(170deg, #fff5f5 0%, #f5dde0 100%);
+}
+
+.event-swipe-card--reception {
+  background: linear-gradient(170deg, #2d1816 0%, #1a0b0b 100%);
+  color: var(--ivory);
+  border-color: var(--border-gold);
+}
+
+.event-swipe-card__media {
+  position: relative;
+  height: 225px;
+  overflow: hidden;
+}
+
+.event-swipe-card__pill {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 252, 247, 0.92);
+  color: var(--burgundy);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.event-swipe-card__body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.event-swipe-card__title {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 500;
+  margin: 0 0 8px;
+  line-height: 1.1;
+}
+
+.event-swipe-card__info {
+  display: grid;
+  gap: 3px;
+  font-size: 0.82rem;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(156, 83, 93, 0.22);
+}
+
+.event-swipe-card--sangeet .event-swipe-card__info,
+.event-swipe-card--reception .event-swipe-card__info {
+  border-bottom-color: rgba(223, 192, 139, 0.24);
+}
+
+.event-swipe-card__desc {
+  font-family: var(--font-serif);
+  font-size: 1.04rem;
+  line-height: 1.5;
+  margin: 0 0 12px;
+  opacity: 0.92;
+}
+
+.event-swipe-card__dress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.55);
+  font-size: 0.78rem;
+  margin-top: auto;
+  margin-bottom: 12px;
+}
+
+.event-swipe-card--sangeet .event-swipe-card__dress,
+.event-swipe-card--reception .event-swipe-card__dress {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.event-swatches {
+  display: inline-flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.event-swatches i {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  display: inline-block;
+}
+
+/* --------------------------------------------------------------------------
+   SECTION 4: LOVE STORY MEMORY CARDS (DISTINCT COMPOSITIONS PER MEMORY)
+   -------------------------------------------------------------------------- */
+.story-swipe-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 400px;
+  cursor: pointer;
+}
+
+/* Comp 1: Taped Polaroid Memory */
+.story-swipe-card--polaroid {
+  background: var(--ivory);
+  padding: 14px 14px 20px;
+  border: 1px solid rgba(181, 137, 70, 0.28);
+}
+
+.story-swipe-card--polaroid .story-swipe-card__media {
+  position: relative;
+  height: 215px;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+/* Comp 2: Full-Bleed Wine Overlay Memory */
+.story-swipe-card--fullbleed {
+  min-height: 400px;
+  justify-content: flex-end;
+  color: var(--ivory);
+}
+
+.story-swipe-card--fullbleed .story-swipe-card__media {
+  position: absolute;
+  inset: 0;
+}
+
+.story-swipe-card--fullbleed::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 22%, rgba(57, 8, 20, 0.92) 95%);
+}
+
+.story-swipe-card--fullbleed .story-swipe-card__body {
+  position: relative;
+  z-index: 2;
+  padding: 22px;
+}
+
+/* Comp 3: Blush Rose Split Postcard */
+.story-swipe-card--postcard {
+  background: linear-gradient(165deg, var(--blush-light) 0%, #f1d3d7 100%);
+  border: 1px dashed var(--soft-rose);
+}
+
+.story-swipe-card--postcard .story-swipe-card__media {
+  height: 215px;
+  margin: 12px 12px 0;
+  border-radius: 140px 140px 12px 12px;
+  overflow: hidden;
+}
+
+.story-swipe-card--polaroid .story-swipe-card__body,
+.story-swipe-card--postcard .story-swipe-card__body {
+  padding: 8px 10px 10px;
+}
+
+.story-swipe-card--postcard .story-swipe-card__body {
+  padding: 14px 18px 20px;
+}
+
+.story-swipe-card__meta {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--soft-rose-dark);
+  margin: 0 0 4px;
+}
+
+.story-swipe-card--fullbleed .story-swipe-card__meta {
+  color: var(--champagne-light);
+}
+
+.story-swipe-card__title {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 500;
+  margin: 0 0 6px;
+  line-height: 1.1;
+}
+
+.story-swipe-card__desc {
+  font-family: var(--font-serif);
+  font-size: 1.04rem;
+  line-height: 1.52;
+  margin: 0 0 10px;
+}
+
+.story-swipe-card__more {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+}
+
+.story-swipe-card--fullbleed .story-swipe-card__more {
+  color: var(--champagne-light);
+}
+
+/* --------------------------------------------------------------------------
+   SECTION 5: 3D FLOATING MAGAZINE GALLERY & INTERACTIVE READER
+   -------------------------------------------------------------------------- */
+.gallery-mag-section {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(244, 223, 225, 0.85), rgba(255, 252, 247, 0.96) 68%),
+    var(--ivory);
+}
+
+.gallery-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gallery-header-actions[hidden],
+.mag-stage[hidden],
+.mag-reader[hidden] {
+  display: none !important;
+}
+
+.mag-stage {
+  position: relative;
+  width: 100%;
+  max-width: 1080px;
+  height: clamp(430px, 58vw, 570px);
+  margin: 0 auto 22px;
+  perspective: 1450px;
+  perspective-origin: 50% 48%;
+  overflow: visible;
+}
+
+.mag-ambient-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(560px, 85vw);
+  height: min(440px, 70vw);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(223, 192, 139, 0.28), rgba(199, 125, 133, 0.14) 55%, transparent 75%);
+  filter: blur(22px);
+  pointer-events: none;
+}
+
+.mag-floating-grid {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.35s var(--ease-smooth);
+}
+
+.mag-card {
+  position: absolute;
+  margin: 0;
+  padding: 7px;
+  border-radius: 20px;
+  background: var(--ivory);
+  border: 1px solid rgba(181, 137, 70, 0.34);
+  box-shadow: 0 22px 48px rgba(57, 8, 20, 0.18);
+  transition:
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.52s ease,
+    box-shadow 0.45s ease;
+}
+
+.mag-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  border-radius: 14px;
+}
+
+/* 6 Background Floating Photo Cards with Distinct 3D Depth & Angles */
+.mag-card--1 {
+  left: 4%;
+  top: 7%;
+  width: clamp(140px, 16vw, 195px);
+  height: clamp(175px, 20vw, 240px);
+  z-index: 2;
+  transform: translate3d(0, 0, -120px) rotate(-11deg) rotateY(14deg);
+}
+
+.mag-card--2 {
+  left: 14%;
+  top: 28%;
+  width: clamp(160px, 18vw, 220px);
+  height: clamp(200px, 23vw, 275px);
+  z-index: 4;
+  transform: translate3d(0, 0, -50px) rotate(-6deg) rotateY(10deg);
+}
+
+.mag-card--3 {
+  left: 5%;
+  bottom: 6%;
+  width: clamp(140px, 16vw, 190px);
+  height: clamp(170px, 19vw, 225px);
+  z-index: 1;
+  transform: translate3d(0, 0, -155px) rotate(8deg) rotateY(12deg);
+}
+
+.mag-card--4 {
+  right: 4%;
+  top: 7%;
+  width: clamp(140px, 16vw, 195px);
+  height: clamp(175px, 20vw, 240px);
+  z-index: 2;
+  transform: translate3d(0, 0, -120px) rotate(10deg) rotateY(-14deg);
+}
+
+.mag-card--5 {
+  right: 14%;
+  top: 26%;
+  width: clamp(160px, 18vw, 220px);
+  height: clamp(200px, 23vw, 275px);
+  z-index: 4;
+  transform: translate3d(0, 0, -50px) rotate(6deg) rotateY(-10deg);
+}
+
+.mag-card--6 {
+  right: 5%;
+  bottom: 7%;
+  width: clamp(140px, 16vw, 190px);
+  height: clamp(170px, 19vw, 225px);
+  z-index: 1;
+  transform: translate3d(0, 0, -155px) rotate(-7deg) rotateY(-12deg);
+}
+
+/* Prominent Central Magazine Cover Card */
+.mag-card--center {
+  left: 50%;
+  top: 50%;
+  width: clamp(255px, 31vw, 360px);
+  height: clamp(355px, 44vw, 480px);
+  padding: 9px;
+  z-index: 8;
+  border-radius: 26px;
+  border-color: var(--champagne);
+  transform: translate3d(-50%, -50%, 60px);
+  box-shadow: 0 34px 76px rgba(57, 8, 20, 0.28), 0 8px 22px rgba(181, 137, 70, 0.2);
+}
+
+.mag-center__frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 19px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+
+.mag-center__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  border-radius: 0 !important;
+  transition: transform 0.8s var(--ease-smooth);
+}
+
+.mag-card--center:hover .mag-center__img {
+  transform: scale(1.04);
+}
+
+.mag-center__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 30%, rgba(57, 8, 20, 0.92) 94%);
+}
+
+.mag-center__overlay {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 20px 18px 22px;
+  text-align: center;
+  color: var(--ivory);
+}
+
+.mag-center__issue {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--champagne-light);
+  margin-bottom: 4px;
+}
+
+.mag-center__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 400;
+  line-height: 1.05;
+  margin: 0;
+}
+
+.mag-center__title em {
+  font-family: var(--font-script);
+  font-style: normal;
+  color: var(--champagne);
+}
+
+.mag-center__sub {
+  font-size: 0.74rem;
+  color: var(--blush-pink);
+  margin: 4px 0 14px;
+}
+
+.mag-explore-btn {
+  padding: 11px 28px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+/* EXPLORE Transition Outward Dispersion */
+.mag-stage.is-exploring .mag-card--1 { transform: translate3d(-150px, -60px, -240px) rotate(-20deg) scale(0.8); opacity: 0; }
+.mag-stage.is-exploring .mag-card--2 { transform: translate3d(-180px, 0, -200px) rotate(-14deg) scale(0.82); opacity: 0; }
+.mag-stage.is-exploring .mag-card--3 { transform: translate3d(-150px, 60px, -240px) rotate(16deg) scale(0.8); opacity: 0; }
+.mag-stage.is-exploring .mag-card--4 { transform: translate3d(150px, -60px, -240px) rotate(20deg) scale(0.8); opacity: 0; }
+.mag-stage.is-exploring .mag-card--5 { transform: translate3d(180px, 0, -200px) rotate(14deg) scale(0.82); opacity: 0; }
+.mag-stage.is-exploring .mag-card--6 { transform: translate3d(150px, 60px, -240px) rotate(-16deg) scale(0.8); opacity: 0; }
+
+.mag-stage.is-exploring .mag-card--center {
+  transform: translate3d(-50%, -50%, 140px) scale(1.12);
+  opacity: 0;
+}
+
+/* Revealed Interactive Magazine Reader */
+.mag-reader {
+  opacity: 0;
+  transform: translateY(16px) scale(0.98);
+  transition: opacity 0.55s var(--ease-smooth), transform 0.55s var(--ease-smooth);
+}
+
+.mag-reader.is-revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.mag-reader__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.gallery-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.filter-pill {
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(88, 17, 34, 0.2);
+  background: var(--ivory);
+  color: var(--burgundy);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-pill.is-active {
+  background: var(--burgundy);
+  color: var(--champagne-light);
+  border-color: var(--burgundy);
+}
+
+.mag-close-reader {
+  font-size: 1.15rem;
+}
+
+.gallery-swipe-card {
+  height: clamp(275px, 44vw, 400px);
+  cursor: zoom-in;
+  background: var(--ivory);
+  border: 1px solid rgba(181, 137, 70, 0.28);
+  padding: 8px;
+}
+
+.gallery-swipe-card .swipe-card__img {
+  object-position: center 22%;
+  border-radius: 18px;
+}
+
+.gallery-swipe-card__caption {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  border-radius: 0 0 18px 18px;
+  padding: 40px 18px 14px;
+  background: linear-gradient(180deg, transparent, rgba(38, 6, 14, 0.9));
+  color: var(--ivory);
+}
+
+.gallery-swipe-card__caption strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 500;
+}
+
+.gallery-swipe-card__caption span {
+  font-size: 0.78rem;
+  color: var(--champagne-light);
+}
+
+.gallery-swipe-card__zoom {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 252, 247, 0.9);
+  color: var(--burgundy);
+  display: grid;
+  place-items: center;
+  font-size: 0.95rem;
+}
+
+/* Mobile 3D Floating Magazine Layout: 1 Large Central Card + 2 Partially Visible Background Cards */
+@media (max-width: 760px) {
+  .mag-stage {
+    height: 410px;
+    overflow: hidden;
+  }
+
+  .mag-card--1,
+  .mag-card--3,
+  .mag-card--4,
+  .mag-card--6 {
+    display: none;
+  }
+
+  .mag-card--2 {
+    left: 2%;
+    top: 50%;
+    width: clamp(145px, 42vw, 185px);
+    height: clamp(220px, 60vw, 270px);
+    transform: translate3d(0, -50%, -60px) rotate(-9deg) rotateY(10deg);
+    opacity: 0.9;
+    z-index: 3;
+  }
+
+  .mag-card--5 {
+    right: 2%;
+    top: 50%;
+    width: clamp(145px, 42vw, 185px);
+    height: clamp(220px, 60vw, 270px);
+    transform: translate3d(0, -50%, -60px) rotate(9deg) rotateY(-10deg);
+    opacity: 0.9;
+    z-index: 3;
+  }
+
+  .mag-card--center {
+    width: clamp(230px, 64vw, 285px);
+    height: clamp(325px, 86vw, 375px);
+    transform: translate3d(-50%, -50%, 40px);
+  }
+}
+
+/* Compact Cinema Reel Strip */
+.video-reel-bar {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.video-card {
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--burgundy-deep);
+  color: var(--ivory);
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  align-items: center;
+  box-shadow: 0 14px 32px rgba(57, 8, 20, 0.18);
+}
+
+.video-card video {
+  width: 100%;
+  height: 100%;
+  min-height: 120px;
+  object-fit: cover;
+}
+
+.video-card__body {
+  padding: 14px 16px;
+}
+
+.video-card__body h4 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  margin: 0 0 4px;
+  color: var(--champagne-light);
+}
+
+.video-card__body p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--ink-on-dark-muted);
+}
+
+/* --------------------------------------------------------------------------
+   SECTION 6: FAMILY INTRODUCTION REVEAL CARDS
+   -------------------------------------------------------------------------- */
+.family-swipe-card {
+  padding: 24px 22px;
+  border-radius: var(--radius-card);
+  background: linear-gradient(165deg, var(--ivory) 0%, var(--blush-light) 100%);
+  border: 1px solid var(--border-rose);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  min-height: 270px;
+}
+
+.family-swipe-card--dark {
+  background: linear-gradient(165deg, var(--burgundy) 0%, var(--burgundy-deep) 100%);
+  color: var(--ivory);
+  border-color: var(--border-gold);
+}
+
+.family-swipe-card__tag {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--soft-rose-dark);
+  margin-bottom: 8px;
+}
+
+.family-swipe-card--dark .family-swipe-card__tag {
+  color: var(--champagne);
+}
+
+.family-swipe-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 500;
+  margin: 0 0 10px;
+}
+
+.family-swipe-card p {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  line-height: 1.58;
+  margin: 0 0 8px;
+}
+
+/* --------------------------------------------------------------------------
+   SECTION 7: VENUE LOCATION SWIPE CARDS
+   -------------------------------------------------------------------------- */
+.venue-swipe-card {
+  background: rgba(255, 252, 247, 0.96);
+  color: var(--ink-dark);
+  display: flex;
+  flex-direction: column;
+  min-height: 360px;
+}
+
+.venue-swipe-card__media {
+  height: 185px;
+  overflow: hidden;
+}
+
+.venue-swipe-card__body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.venue-swipe-card__body h3 {
+  font-family: var(--font-display);
+  font-size: 1.48rem;
+  margin: 0 0 6px;
+  color: var(--burgundy);
+}
+
+.venue-swipe-card__body p {
+  font-size: 0.88rem;
+  color: var(--ink-body);
+  margin: 0 0 12px;
+}
+
+.venue-map-wrap {
+  height: 100%;
+  min-height: 360px;
+}
+
+.venue-map-wrap iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  border: 0;
+}
+
+.venue-map-placeholder {
+  height: 100%;
+  min-height: 360px;
+  padding: 26px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(155deg, var(--blush-light), var(--warm-cream));
+}
+
+.venue-map-placeholder__crest {
+  font-size: 1.6rem;
+  color: var(--burgundy);
+  margin-bottom: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   SECTION 8: SPECIAL MOMENTS, WISHES & GUEST KIT DECK
+   -------------------------------------------------------------------------- */
+.moment-swipe-card {
+  padding: 22px 20px;
+  background: var(--ivory);
+  border: 1px solid var(--border-rose);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 290px;
+}
+
+.moment-swipe-card--blush {
+  background: linear-gradient(160deg, var(--blush-light), var(--blush-pink));
+}
+
+.moment-swipe-card__quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.24rem;
+  line-height: 1.55;
+  color: var(--burgundy);
+  margin: 0 0 14px;
+}
+
+.moment-swipe-card__author {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--soft-rose-dark);
+}
+
+.share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   SECTION 9: COMPACT LUXURY RSVP CARD
+   -------------------------------------------------------------------------- */
+.rsvp-compact-card {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(22px, 4vw, 36px);
+  border-radius: 28px;
+  background: var(--ivory);
+  border: 1px solid rgba(181, 137, 70, 0.36);
+  box-shadow: var(--shadow-card-active);
+}
+
+.rsvp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-field--full {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(156, 83, 93, 0.28);
+  background: var(--blush-light);
+  color: var(--ink-dark);
+  font-size: 0.92rem;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--burgundy);
+  background: #ffffff;
+}
+
+.form-field .is-invalid {
+  border-color: #b42318;
+}
+
+.field-error {
+  font-size: 0.74rem;
+  color: #b42318;
+  min-height: 1em;
+}
+
+.rsvp-events-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.check-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(156, 83, 93, 0.28);
+  background: var(--warm-cream);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.check-chip input {
+  width: auto;
+  accent-color: var(--burgundy);
+}
+
+.rsvp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.rsvp-feedback {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  display: none;
+}
+
+.rsvp-feedback.is-success {
+  display: block;
+  background: #eef8f0;
+  border: 1px solid #357a49;
+  color: #1c4a2a;
+}
+
+.rsvp-feedback.is-error {
+  display: block;
+  background: #fef2f2;
+  border: 1px solid #c53030;
+  color: #7f1d1d;
+}
+
+.rsvp-preview-box {
+  margin-top: 8px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px dashed rgba(156, 83, 93, 0.4);
+  white-space: pre-wrap;
+  font-size: 0.8rem;
+}
+
+.rsvp-mode-note {
+  margin-top: 10px;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+/* Footer */
+.royal-footer {
+  padding: 34px 0 86px;
+  text-align: center;
+  background: var(--burgundy-deep);
+  color: var(--ink-on-dark-muted);
+}
+
+.royal-footer__monogram {
+  font-family: var(--font-crest);
+  font-size: 1.4rem;
+  color: var(--champagne-light);
+}
+
+.royal-footer__meta {
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin: 6px 0 14px;
+}
+
+/* Modals (Lightbox & Story Detail) */
+.lightbox,
+.story-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 180;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(24, 4, 9, 0.94);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.lightbox.is-open,
+.story-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox__stage {
+  max-width: min(980px, 94vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.lightbox__img-wrap {
+  overflow: hidden;
+  border-radius: 18px;
+  max-height: 74vh;
+  cursor: zoom-in;
+}
+
+.lightbox__img {
+  max-height: 74vh;
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.35s var(--ease-smooth);
+}
+
+.lightbox__img.is-zoomed {
+  transform: scale(1.65);
+  cursor: zoom-out;
+}
+
+.lightbox__caption {
+  color: var(--champagne-light);
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+.lightbox__btn,
+.story-modal__close {
+  position: fixed;
+  z-index: 8;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--border-gold);
+  background: rgba(57, 8, 20, 0.9);
+  color: var(--champagne-light);
+  font-size: 1.25rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.lightbox__close { top: 16px; right: 16px; }
+.lightbox__zoom { top: 16px; right: 68px; font-size: 0.9rem; }
+.lightbox__prev { left: 14px; top: 50%; transform: translateY(-50%); }
+.lightbox__next { right: 14px; top: 50%; transform: translateY(-50%); }
+
+.story-modal__card {
+  position: relative;
+  width: min(560px, 100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: 26px;
+  background: var(--ivory);
+  color: var(--ink-dark);
+}
+
+.story-modal__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+.story-modal__img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.story-modal__body {
+  padding: 22px 24px 26px;
+}
+
+.story-modal__meta {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--soft-rose-dark);
+  margin: 0 0 4px;
+}
+
+.story-modal__title {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  color: var(--burgundy);
+  margin: 0 0 6px;
+}
+
+.story-modal__loc {
+  font-family: var(--font-script);
+  font-size: 1.45rem;
+  color: var(--antique-gold-dark);
+  margin: 0 0 10px;
+}
+
+.story-modal__desc {
+  font-family: var(--font-serif);
+  font-size: 1.14rem;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.print-invite { display: none; }
+
+@media print {
+  body > *:not(.print-invite) { display: none !important; }
+  .print-invite {
+    display: block !important;
+    padding: 40px;
+    border: 4px double #876028;
+    color: #2c1216;
+    background: #fffcf7;
+    text-align: center;
+    font-family: Georgia, serif;
+  }
+}
+
+@media (max-width: 820px) {
+  .intro-poster-bg { grid-template-columns: 1fr; }
+  .intro-poster-bg img:first-child { display: none; }
+
+  .hero-invite-card__body {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-invite-card {
+    border-radius: 24px;
+    min-height: 82svh;
+  }
+
+  .couple-reveal-card__media {
+    height: 270px;
+  }
+
+  .event-swipe-card__media {
+    height: 200px;
+  }
+
+  .rsvp-grid {
+    grid-template-columns: 1fr;
+  }
+}
